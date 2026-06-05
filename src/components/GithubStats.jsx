@@ -1,5 +1,4 @@
 import React from "react";
-// FIX: Named import use karein curly braces ke saath
 import { GitHubCalendar } from "react-github-calendar"; 
 import { motion } from "framer-motion";
 import { GitBranch, Activity, Terminal } from "lucide-react";
@@ -11,7 +10,8 @@ const GithubStats = () => {
   };
 
   return (
-    <section className="py-20 px-6 max-w-6xl mx-auto relative z-10">
+    // UPDATED: Changed pb-20 to pb-8 to bring the next section closer
+    <section className="pt-4 pb-8 px-6 max-w-6xl mx-auto relative z-10 bg-[#030303]">
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         whileInView={{ opacity: 1, scale: 1 }}
@@ -49,7 +49,6 @@ const GithubStats = () => {
           
           <div className="relative overflow-x-auto p-8 bg-black/40 rounded-[2rem] border border-white/5 shadow-inner custom-scrollbar">
             <div className="min-w-[800px] flex justify-center"> 
-              {/* Component name yahan fix hai */}
               <GitHubCalendar 
                 username="moazzamlaptop0-beep"
                 blockSize={13}

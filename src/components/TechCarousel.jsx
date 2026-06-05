@@ -1,66 +1,62 @@
 import React from "react";
+import { motion } from "framer-motion";
 import { 
   SiReact, SiPython, SiTailwindcss, SiJavascript, 
-  SiTensorflow, SiFastapi, SiGithub, SiMysql, SiVite, SiFramer
+  SiTensorflow, SiFastapi, SiVite, SiFramer
 } from "react-icons/si";
 
 const techStack = [
-  { name: "React", icon: <SiReact size={50} />, color: "text-[#61DAFB]" },
-  { name: "Python", icon: <SiPython size={50} />, color: "text-[#FFD43B]" },
-  { name: "Tailwind", icon: <SiTailwindcss size={50} />, color: "text-[#06B6D4]" },
-  { name: "JavaScript", icon: <SiJavascript size={50} />, color: "text-[#F7DF1E]" },
-  { name: "TensorFlow", icon: <SiTensorflow size={50} />, color: "text-[#FF6F00]" },
-  { name: "FastAPI", icon: <SiFastapi size={50} />, color: "text-[#009688]" },
-  { name: "Vite", icon: <SiVite size={50} />, color: "text-[#646CFF]" },
-  { name: "Framer", icon: <SiFramer size={50} />, color: "text-white" },
+  { name: "React", icon: <SiReact size={24} />, color: "text-[#61DAFB]", glow: "hover:shadow-[#61DAFB]/10 hover:border-[#61DAFB]/30" },
+  { name: "Python", icon: <SiPython size={24} />, color: "text-[#FFD43B]", glow: "hover:shadow-[#FFD43B]/10 hover:border-[#FFD43B]/30" },
+  { name: "Tailwind", icon: <SiTailwindcss size={24} />, color: "text-[#06B6D4]", glow: "hover:shadow-[#06B6D4]/10 hover:border-[#06B6D4]/30" },
+  { name: "JavaScript", icon: <SiJavascript size={24} />, color: "text-[#F7DF1E]", glow: "hover:shadow-[#F7DF1E]/10 hover:border-[#F7DF1E]/30" },
+  { name: "TensorFlow", icon: <SiTensorflow size={24} />, color: "text-[#FF6F00]", glow: "hover:shadow-[#FF6F00]/10 hover:border-[#FF6F00]/30" },
+  { name: "FastAPI", icon: <SiFastapi size={24} />, color: "text-[#009688]", glow: "hover:shadow-[#009688]/10 hover:border-[#009688]/30" },
+  { name: "Vite", icon: <SiVite size={24} />, color: "text-[#646CFF]", glow: "hover:shadow-[#646CFF]/10 hover:border-[#646CFF]/30" },
+  { name: "Framer", icon: <SiFramer size={24} />, color: "text-white", glow: "hover:shadow-white/10 hover:border-white/30" },
 ];
 
 const TechCarousel = () => {
+  // Duplicate the array to ensure perfect, gapless infinite looping
+  const marqueeItems = [...techStack, ...techStack, ...techStack];
+
   return (
-    <div className="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none opacity-[0.3] [perspective:2500px]">
-      <style>{`
-        @keyframes auto-rotate {
-          from { transform: rotateY(0deg); }
-          to { transform: rotateY(360deg); }
-        }
-        .animate-auto-rotate {
-          animation: auto-rotate 40s linear infinite;
-        }
-      `}</style>
+    <div className="relative w-full overflow-hidden py-4 select-none">
       
-      {/* Central Glow Effect */}
-      <div className="absolute w-[600px] h-[600px] bg-emerald-500/10 blur-[120px] rounded-full -z-10" />
+      {/* Premium Edge Fades (Masking Gradients) */}
+      <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#030303] via-[#030303]/70 to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#030303] via-[#030303]/70 to-transparent z-10 pointer-events-none" />
 
-      <div 
-        className="relative w-full h-full flex items-center justify-center animate-auto-rotate"
-        style={{ transformStyle: "preserve-3d" }}
+      {/* Infinite Scrolling Track */}
+      <motion.div 
+        className="flex gap-4 w-max px-2"
+        animate={{ x: ["0%", "-33.333%"] }}
+        transition={{
+          ease: "linear",
+          duration: 25,
+          repeat: Infinity,
+        }}
       >
-        {techStack.map((tech, index) => {
-          const rotation = index * (360 / techStack.length);
-          return (
-            <div
-              key={tech.name}
-              className="absolute w-36 h-48 bg-zinc-950/80 border border-white/10 rounded-[2rem] flex flex-col items-center justify-center backdrop-blur-xl shadow-2xl group transition-all duration-700"
-              style={{
-                transform: `rotateY(${rotation}deg) translateZ(550px)`, // Bada radius for cinematic feel
-                backfaceVisibility: "hidden",
-              }}
-            >
-              {/* Icon with Dynamic Shadow */}
-              <div className={`mb-4 transition-all duration-500 group-hover:scale-125 group-hover:drop-shadow-[0_0_20px_rgba(255,255,255,0.3)] ${tech.color}`}>
-                {tech.icon}
-              </div>
-              
-              <span className={`font-mono text-[9px] tracking-[0.4em] uppercase font-black opacity-40 group-hover:opacity-100 transition-opacity ${tech.color}`}>
-                {tech.name}
-              </span>
-
-              {/* Decorative Scanline effect */}
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent opacity-50" />
+        {marqueeItems.map((tech, index) => (
+          <div
+            key={`${tech.name}-${index}`}
+            className={`flex items-center gap-3 px-5 py-3 rounded-2xl bg-zinc-950/40 border border-white/5 backdrop-blur-md shadow-lg group transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900/60 ${tech.glow}`}
+          >
+            {/* Dynamic Colored Icon */}
+            <div className={`transition-transform duration-300 group-hover:scale-110 ${tech.color}`}>
+              {tech.icon}
             </div>
-          );
-        })}
-      </div>
+
+            {/* Typography */}
+            <span className="font-mono text-[11px] font-bold tracking-widest text-slate-400 group-hover:text-white transition-colors duration-300">
+              {tech.name}
+            </span>
+
+            {/* Absolute Glass Reflection Highlight */}
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-white/[0.02] to-transparent pointer-events-none" />
+          </div>
+        ))}
+      </motion.div>
     </div>
   );
 };

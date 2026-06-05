@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Bot, DatabaseZap, Binary, ArrowRight, Beaker, ExternalLink, ShoppingBag, Terminal, Activity } from "lucide-react";
+import { Bot, DatabaseZap, ArrowRight, ExternalLink, ShoppingBag, Terminal, Activity } from "lucide-react";
 
 const projectHub = [
   {
@@ -78,7 +78,8 @@ const projectHub = [
 
 const Projects = () => {
   return (
-    <section className="py-20 px-6 lg:px-12 max-w-7xl mx-auto relative z-10">
+    // UPDATED: Changed pt-20 to pt-6 to safely snap underneath the About section
+    <section className="pt-6 pb-10 px-6 lg:px-12 max-w-7xl mx-auto relative z-10 bg-[#030303]">
       
       <motion.div 
         initial={{ opacity: 0, y: 20 }}

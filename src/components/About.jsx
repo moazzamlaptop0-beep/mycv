@@ -7,7 +7,7 @@ const About = () => {
 
   const skills = [
     { 
-      title: "Frontend Design", 
+      title: "Frontend Developer", 
       desc: "Creating immersive, high-fidelity interfaces with React and Framer Motion. I focus on motion-driven storytelling and pixel-perfect responsiveness.",
       icon: <Layout className="w-8 h-8 text-blue-400" />,
       bgClass: "bg-blue-premium",
@@ -30,7 +30,8 @@ const About = () => {
   ];
 
   return (
-    <section className="pb-32 pt-10 px-6 relative z-10 max-w-7xl mx-auto overflow-hidden">
+    // UPDATED: Tightened bottom padding from pb-32 to pb-8 to eliminate the gap before Projects section
+    <section className="pb-8 pt-6 px-6 relative z-10 max-w-7xl mx-auto overflow-hidden bg-[#030303]">
       <style>{`
         @keyframes flow {
           0% { background-position: 0% 50%; }

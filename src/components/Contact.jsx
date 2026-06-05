@@ -4,7 +4,8 @@ import { Mail, Phone, ExternalLink, MessageSquare, Terminal, Zap } from "lucide-
 
 const Contact = () => {
   return (
-    <section className="py-24 px-6 max-w-5xl mx-auto relative z-10">
+    // UPDATED: Changed py-24 to pt-6 pb-24 to eliminate the dead gap coming from the previous section
+    <section className="pt-6 pb-24 px-6 max-w-5xl mx-auto relative z-10 bg-[#030303]">
       
       <motion.div 
         initial={{ opacity: 0, y: 30 }}
@@ -67,7 +68,7 @@ const Contact = () => {
 
           {/* Primary Action: Fiverr */}
           <motion.a 
-            href="https://www.fiverr.com/moazzam_dev" // Replace with your actual Fiverr link
+            href="https://www.fiverr.com/moazzam_dev"
             target="_blank"
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.98 }}
