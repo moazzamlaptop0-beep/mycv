@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Bot, DatabaseZap, ArrowRight, ExternalLink, ShoppingBag, Terminal, Activity } from "lucide-react";
+import { Bot, DatabaseZap, ArrowRight, ExternalLink, ShoppingBag, Terminal, Activity, Zap, Brain } from "lucide-react";
 
 const projectHub = [
   {
@@ -49,7 +49,7 @@ const projectHub = [
     dataVisual: (
       <div className="flex gap-1 items-end h-4 opacity-50">
         {[2, 4, 3, 5].map((h, i) => (
-          <div key={i} className={`w-1 bg-purple-500/40 rounded-full animate-bounce`} style={{ height: `${h*4}px`, animationDelay: `${i*0.1}s` }} />
+          <div key={i} className={`w-1 bg-purple-500/40 rounded-full animate-bounce`} style={{ height: `${h * 4}px`, animationDelay: `${i * 0.1}s` }} />
         ))}
       </div>
     ),
@@ -73,6 +73,44 @@ const projectHub = [
     ),
     color: "hover:border-emerald-500/30 shadow-emerald-500/5",
     github: "https://github.com/moazzamlaptop0-beep/amazon"
+  },
+  {
+    title: "Nike Storefront UI",
+    status: "UI/UX SHOWCASE",
+    type: "Modern Frontend",
+    desc: "A fully responsive, high-performance Nike landing page clone built to showcase modern UI/UX principles, fluid layouts, and brand-centric design.",
+    tech: ["React", "Tailwind CSS", "Vite", "JavaScript"],
+    bgGradient: "from-rose-500/10 via-transparent to-transparent",
+    icon: <Zap className="w-8 h-8 text-rose-400" />,
+    dataVisual: (
+      <div className="flex items-center gap-1 opacity-50">
+        {[1, 2, 3].map((i) => (
+          <div key={i} className={`w-2 h-2 bg-rose-500 rounded-full animate-pulse`} style={{ animationDelay: `${i * 150}ms` }} />
+        ))}
+      </div>
+    ),
+    color: "hover:border-rose-500/30 shadow-rose-500/5",
+    github: "https://github.com/moazzamlaptop0-beep/nike-website",
+    live: "https://nike-website-tan.vercel.app/"
+  },
+  {
+    title: "Psychology AI Expert System",
+    status: "AI CHATBOT",
+    type: "LLM & Streamlit",
+    desc: "A document-based Psychology AI Expert System developed utilizing the Gemini API and Streamlit to provide intelligent, context-aware responses.",
+    tech: ["Python", "Streamlit", "Gemini API", "LLM"],
+    bgGradient: "from-cyan-500/10 via-transparent to-transparent",
+    icon: <Brain className="w-8 h-8 text-cyan-400" />,
+    dataVisual: (
+      <div className="flex flex-col gap-1.5 opacity-50 w-16">
+        <div className="w-3/4 h-1 bg-cyan-500/40 rounded-full self-start animate-pulse" />
+        <div className="w-full h-1 bg-cyan-400/20 rounded-full self-end" />
+        <div className="w-5/6 h-1 bg-cyan-500/30 rounded-full self-start" />
+      </div>
+    ),
+    color: "hover:border-cyan-500/30 shadow-cyan-500/5",
+    github: "https://github.com/moazzamlaptop0-beep/psychology-chatbot",
+    live: "https://psychology-chatbot1.streamlit.app/"
   }
 ];
 
