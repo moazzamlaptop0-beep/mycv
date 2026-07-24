@@ -18,7 +18,7 @@ const projectHub = [
       </div>
     ),
     color: "hover:border-blue-500/30 shadow-blue-500/5",
-    github: "https://github.com/moazzamlaptop0-beep/FYP-FrontEnd"
+    github: "https://github.com/moazzamlaptop0-beep/complete-FYP-AI-Based-Skin-Disease-Detection-Doctor-Recommendation-.git"
   },
   {
     title: "Automated IVR & Dashboard",
