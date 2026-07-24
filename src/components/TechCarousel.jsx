@@ -1,7 +1,7 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { 
-  SiReact, SiPython, SiTailwindcss, SiJavascript, 
+import React, { useState, useRef, useEffect } from "react";
+import { motion, useMotionValue, useAnimationFrame, useReducedMotion } from "framer-motion";
+import {
+  SiReact, SiPython, SiTailwindcss, SiJavascript,
   SiTensorflow, SiFastapi, SiVite, SiFramer
 } from "react-icons/si";
 
@@ -17,31 +17,80 @@ const techStack = [
 ];
 
 const TechCarousel = () => {
+  const [isPaused, setIsPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const trackRef = useRef(null);
+  const x = useMotionValue(0);
+  const setWidthRef = useRef(0);
+
   // Duplicate the array to ensure perfect, gapless infinite looping
   const marqueeItems = [...techStack, ...techStack, ...techStack];
 
+  useEffect(() => {
+    if (trackRef.current) {
+      // Width of a single copy of the tech stack (one third of the tripled track)
+      setWidthRef.current = trackRef.current.scrollWidth / 3;
+    }
+  }, []);
+
+  const speedPxPerSecond = 55;
+
+  // Manual, per-frame drive of the x motion value — no CSS @keyframes, and
+  // pausing is just "stop advancing", so resuming is instant and jump-free.
+  useAnimationFrame((_, delta) => {
+    if (reduceMotion || isPaused || !setWidthRef.current) return;
+    let next = x.get() - (speedPxPerSecond * delta) / 1000;
+    if (next <= -setWidthRef.current) {
+      next += setWidthRef.current;
+    }
+    x.set(next);
+  });
+
   return (
-    <div className="relative w-full overflow-hidden py-4 select-none">
-      
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className="relative w-full overflow-hidden py-4 select-none"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       {/* Premium Edge Fades (Masking Gradients) */}
       <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#030303] via-[#030303]/70 to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#030303] via-[#030303]/70 to-transparent z-10 pointer-events-none" />
 
       {/* Infinite Scrolling Track */}
-      <motion.div 
+      <motion.div
+        ref={trackRef}
         className="flex gap-4 w-max px-2"
-        animate={{ x: ["0%", "-33.333%"] }}
-        transition={{
-          ease: "linear",
-          duration: 25,
-          repeat: Infinity,
-        }}
+        style={{ x, perspective: 1000 }}
       >
         {marqueeItems.map((tech, index) => (
-          <div
+          <motion.div
             key={`${tech.name}-${index}`}
-            className={`flex items-center gap-3 px-5 py-3 rounded-2xl bg-zinc-950/40 border border-white/5 backdrop-blur-md shadow-lg group transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900/60 ${tech.glow}`}
+            whileHover={reduceMotion ? undefined : { y: -5, scale: 1.06, rotateX: 8 }}
+            transition={{ type: "spring", stiffness: 300, damping: 18 }}
+            style={{ transformStyle: "preserve-3d" }}
+            className={`relative flex items-center gap-3 px-5 py-3 rounded-2xl bg-zinc-950/40 border border-white/5 backdrop-blur-md shadow-lg group overflow-hidden transition-colors duration-300 hover:bg-zinc-900/60 ${tech.glow}`}
           >
+            {/* Periodic diagonal light sweep, staggered per chip, driven by
+                Framer Motion's own animate/repeat (no CSS keyframes) */}
+            {!reduceMotion && (
+              <motion.div
+                className="absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-[-20deg] pointer-events-none"
+                initial={{ x: "-120%", opacity: 0 }}
+                animate={{ x: "220%", opacity: [0, 0.5, 0.5, 0] }}
+                transition={{
+                  duration: 2.2,
+                  repeat: Infinity,
+                  repeatDelay: 3.6,
+                  ease: "easeInOut",
+                  delay: (index % techStack.length) * 0.35,
+                }}
+              />
+            )}
+
             {/* Dynamic Colored Icon */}
             <div className={`transition-transform duration-300 group-hover:scale-110 ${tech.color}`}>
               {tech.icon}
@@ -54,10 +103,10 @@ const TechCarousel = () => {
 
             {/* Absolute Glass Reflection Highlight */}
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-white/[0.02] to-transparent pointer-events-none" />
-          </div>
+          </motion.div>
         ))}
       </motion.div>
-    </div>
+    </motion.div>
   );
 };
 
