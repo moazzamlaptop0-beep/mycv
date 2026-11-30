@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
 import {
   motion,
   useMotionValue,
@@ -6,6 +7,7 @@ import {
   useTransform,
   useReducedMotion,
 } from "framer-motion";
+
 import {
   Code2,
   ArrowUpRight,
@@ -13,11 +15,26 @@ import {
   Briefcase,
   Mail,
   Terminal,
-  ShoppingBag,
-  Layers,
   Sparkles,
+  FileCode2,
+  Palette,
+  Braces,
+  FileType2,
+  Atom,
+  Wind,
+  Component,
+  LayoutGrid,
+  Compass,
+  Database,
+  Box,
+  Shapes,
+  Workflow,
+  MapPin,
+  Zap,
+  Bot,
+  Server,
 } from "lucide-react";
-import TechCarousel from "./TechCarousel";
+
 import Scene3D from "./Scene3D";
 
 const SCRAMBLE_CHARS = "!<>-_\\/[]{}=+*^?#01";
@@ -28,25 +45,25 @@ const DEV_STATS = [
 ];
 
 const LATEST_SKILLS = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "Tailwind",
-  "DaisyUI",
-  "Framer Motion",
-  "MUI",
-  "React Router",
-  "TanStack",
-  "Three.js / R3F",
-  "Spline",
-  "React Flow",
-  "Leaflet",
-  "Python",
-  "FastAPI",
-  "Gemini API",
-  ".NET / SignalR",
+  { name: "HTML", icon: FileCode2, color: "text-orange-700" },
+  { name: "CSS", icon: Palette, color: "text-sky-700" },
+  { name: "JavaScript", icon: Braces, color: "text-amber-700" },
+  { name: "TypeScript", icon: FileType2, color: "text-blue-700" },
+  { name: "React", icon: Atom, color: "text-cyan-700" },
+  { name: "Tailwind", icon: Wind, color: "text-teal-700" },
+  { name: "DaisyUI", icon: Component, color: "text-emerald-700" },
+  { name: "Framer Motion", icon: Sparkles, color: "text-purple-700" },
+  { name: "MUI", icon: LayoutGrid, color: "text-indigo-700" },
+  { name: "React Router", icon: Compass, color: "text-rose-700" },
+  { name: "TanStack", icon: Database, color: "text-amber-800" },
+  { name: "Three.js / R3F", icon: Box, color: "text-zinc-800" },
+  { name: "Spline", icon: Shapes, color: "text-pink-700" },
+  { name: "React Flow", icon: Workflow, color: "text-emerald-800" },
+  { name: "Leaflet", icon: MapPin, color: "text-green-700" },
+  { name: "Python", icon: Terminal, color: "text-yellow-800" },
+  { name: "FastAPI", icon: Zap, color: "text-teal-800" },
+  { name: "Gemini API", icon: Bot, color: "text-violet-700" },
+  { name: ".NET / SignalR", icon: Server, color: "text-indigo-800" },
 ];
 
 const CONNECT_LINKS = [
@@ -73,42 +90,6 @@ const CONNECT_LINKS = [
   },
 ];
 
-const FEATURED_CARDS = [
-  {
-    code: "PROJECT 01",
-    title: "SKIN DISEASE AI HUB",
-    desc: "Deep learning skin screening & doctor recommendation platform.",
-    stack: "React, FastAPI, TensorFlow",
-    badge: "AI",
-    targetId: "project-ai-skin-disease-detection",
-    image: "/project-1-skin-ai.jpg",
-    previewStyle:
-      "radial-gradient(circle at 30% 30%, rgba(16,185,129,0.28), transparent 60%), linear-gradient(135deg, #071310 0%, #09090b 100%)",
-  },
-  {
-    code: "PROJECT 02",
-    title: "IVR & FLOW MONITOR",
-    desc: "Automated IVR backend demo & real-time React Flow dashboard.",
-    stack: "React Flow, Node.js, APIs",
-    badge: "RF",
-    targetId: "project-automated-ivr-dashboard",
-    image: "/project-2-skin-ai.jpg",
-    previewStyle:
-      "radial-gradient(circle at 70% 25%, rgba(34,211,238,0.24), transparent 60%), linear-gradient(135deg, #061318 0%, #09090b 100%)",
-  },
-  {
-    code: "PROJECT 03",
-    title: "NIKE STOREFRONT UI",
-    desc: "Dynamic e-commerce storefront featuring masked video typography & motion.",
-    stack: "React, Tailwind, Framer Motion",
-    badge: "UI",
-    targetId: "project-nike-storefront-ui",
-    image: "/project-3-skin-ai.jpg",
-    previewStyle:
-      "radial-gradient(circle at 50% 20%, rgba(52,211,153,0.24), transparent 60%), linear-gradient(135deg, #081512 0%, #09090b 100%)",
-  },
-];
-
 const CONTOUR_PATHS = [
   "M -120 190 C 220 90, 460 320, 820 180 C 1120 60, 1340 240, 1620 140",
   "M -120 275 C 260 175, 520 390, 880 250 C 1180 135, 1380 310, 1620 215",
@@ -117,35 +98,154 @@ const CONTOUR_PATHS = [
   "M -120 555 C 240 480, 520 615, 890 510 C 1180 425, 1400 545, 1620 475",
 ];
 
-const jumpToElement = (targetId) => {
-  const el = document.getElementById(targetId);
-  if (!el) return;
+// Progressive SVG clip-path write animation with GSAP (safe on <text> elements)
+const DescriptionStrokeWrite = ({ reduceMotion }) => {
+  const clipRect1Ref = useRef(null);
+  const clipRect2Ref = useRef(null);
+  const tipRef = useRef(null);
 
-  const headerOffset = 96;
-  const targetTop =
-    el.getBoundingClientRect().top + window.scrollY - headerOffset;
+  const line1 =
+    "Crafting modern web apps, intelligent AI tools, and clean interfaces with";
+  const line2 = "precision.";
 
-  window.scrollTo({
-    top: Math.max(0, targetTop),
-    behavior: "smooth",
-  });
-};
+  useEffect(() => {
+    const r1 = clipRect1Ref.current;
+    const r2 = clipRect2Ref.current;
+    const tip = tipRef.current;
+    if (!r1 || !r2) return;
 
-const scrollToProject = (e, targetId) => {
-  e.preventDefault();
-  window.history.replaceState(null, "", `#${targetId}`);
+    const fullW1 = 816;
+    const fullW2 = 160;
 
-  window.dispatchEvent(
-    new CustomEvent("portfolio:focus-project", { detail: { id: targetId } })
+    if (reduceMotion) {
+      r1.setAttribute("width", String(fullW1));
+      r2.setAttribute("width", String(fullW2));
+      if (tip) tip.style.opacity = "0";
+      return;
+    }
+
+    r1.setAttribute("width", "0");
+    r2.setAttribute("width", "0");
+
+    const p1 = { w: 0 };
+    const p2 = { w: 0 };
+
+    const tl = gsap.timeline({ delay: 0.25 });
+
+    tl.to(p1, {
+      w: fullW1,
+      duration: 2.15,
+      ease: "power2.inOut",
+      onUpdate: () => {
+        r1.setAttribute("width", String(p1.w));
+        if (tip) {
+          tip.setAttribute("cx", String(2 + p1.w));
+          tip.setAttribute("cy", "25");
+          tip.style.opacity = "0.9";
+        }
+      },
+    }).to(p2, {
+      w: fullW2,
+      duration: 0.85,
+      ease: "power2.inOut",
+      onUpdate: () => {
+        r2.setAttribute("width", String(p2.w));
+        if (tip) {
+          tip.setAttribute("cx", String(2 + p2.w));
+          tip.setAttribute("cy", "59");
+          tip.style.opacity = "0.9";
+        }
+      },
+    });
+
+    if (tip) {
+      tl.to(tip, { opacity: 0, duration: 0.25, ease: "power1.out" });
+    }
+
+    return () => {
+      tl.kill();
+    };
+  }, [reduceMotion]);
+
+  return (
+    <div className="relative w-full max-w-2xl select-none overflow-hidden">
+      <svg
+        viewBox="0 0 820 84"
+        className="w-full h-auto block"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label={`${line1} ${line2}`}
+      >
+        <defs>
+          <clipPath id="descClipLine1">
+            <rect ref={clipRect1Ref} x="0" y="0" width="0" height="44" />
+          </clipPath>
+          <clipPath id="descClipLine2">
+            <rect ref={clipRect2Ref} x="0" y="40" width="0" height="44" />
+          </clipPath>
+          <filter
+            id="descTipGlow"
+            x="-120%"
+            y="-120%"
+            width="340%"
+            height="340%"
+          >
+            <feGaussianBlur stdDeviation="2.4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <text
+          x="2"
+          y="32"
+          clipPath="url(#descClipLine1)"
+          fontFamily="'Space Grotesk', sans-serif"
+          fontSize="23"
+          fontWeight="600"
+          letterSpacing="-0.01em"
+          fill="#141413"
+        >
+          {line1}
+        </text>
+
+        <text
+          x="2"
+          y="66"
+          clipPath="url(#descClipLine2)"
+          fontFamily="'Space Grotesk', sans-serif"
+          fontSize="23"
+          fontWeight="600"
+          letterSpacing="-0.01em"
+          fill="#141413"
+        >
+          {line2}
+        </text>
+
+        <circle
+          ref={tipRef}
+          cx="2"
+          cy="25"
+          r="2.4"
+          fill="#047857"
+          filter="url(#descTipGlow)"
+          style={{ opacity: 0 }}
+        />
+      </svg>
+    </div>
   );
-
-  jumpToElement(targetId);
-
-  setTimeout(() => jumpToElement(targetId), 260);
 };
 
-const ScrambleText = ({ text, className = "", startDelay = 0, speed = 32 }) => {
+const ScrambleText = ({
+  text,
+  className = "",
+  startDelay = 0,
+  speed = 32,
+}) => {
   const reduceMotion = useReducedMotion();
+
   const [display, setDisplay] = useState(
     reduceMotion ? text : text.replace(/[^ ]/g, " ")
   );
@@ -158,6 +258,7 @@ const ScrambleText = ({ text, className = "", startDelay = 0, speed = 32 }) => {
 
     let iteration = 0;
     let intervalId;
+
     const totalIterations = text.length + 10;
 
     const timeoutId = setTimeout(() => {
@@ -168,6 +269,7 @@ const ScrambleText = ({ text, className = "", startDelay = 0, speed = 32 }) => {
             .map((char, i) => {
               if (char === " ") return " ";
               if (i < iteration) return text[i];
+
               return SCRAMBLE_CHARS[
                 Math.floor(Math.random() * SCRAMBLE_CHARS.length)
               ];
@@ -195,27 +297,41 @@ const ScrambleText = ({ text, className = "", startDelay = 0, speed = 32 }) => {
 
 const Typewriter = ({ text, delay = 65 }) => {
   const reduceMotion = useReducedMotion();
-  const [currentText, setCurrentText] = useState(reduceMotion ? text : "");
+
+  const [currentText, setCurrentText] = useState(
+    reduceMotion ? text : ""
+  );
+
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
-    if (reduceMotion) return;
+    if (reduceMotion) {
+      setCurrentText(text);
+      return;
+    }
+
+    if (currentIndex >= text.length) return;
+
     const timeout = setTimeout(() => {
-      if (currentIndex < text.length) {
-        setCurrentText((prev) => prev + text[currentIndex]);
-        setCurrentIndex((prev) => prev + 1);
-      }
+      setCurrentText((prev) => prev + text[currentIndex]);
+      setCurrentIndex((prev) => prev + 1);
     }, delay);
+
     return () => clearTimeout(timeout);
   }, [currentIndex, delay, text, reduceMotion]);
 
   return (
     <span className="inline-flex items-center">
       {currentText}
+
       <motion.span
         aria-hidden="true"
-        className="ml-[3px] inline-block w-[6px] h-[12px] bg-emerald-400"
-        animate={reduceMotion ? { opacity: 1 } : { opacity: [1, 1, 0, 0] }}
+        className="ml-[3px] inline-block w-[6px] h-[12px] bg-emerald-800"
+        animate={
+          reduceMotion
+            ? { opacity: 1 }
+            : { opacity: [1, 1, 0, 0] }
+        }
         transition={{
           duration: 0.9,
           repeat: Infinity,
@@ -232,8 +348,16 @@ const Hero = () => {
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const springX = useSpring(mouseX, { stiffness: 55, damping: 26 });
-  const springY = useSpring(mouseY, { stiffness: 55, damping: 26 });
+
+  const springX = useSpring(mouseX, {
+    stiffness: 55,
+    damping: 26,
+  });
+
+  const springY = useSpring(mouseY, {
+    stiffness: 55,
+    damping: 26,
+  });
 
   const parallaxX = useTransform(springX, [0, 1200], [18, -18]);
   const parallaxY = useTransform(springY, [0, 800], [14, -14]);
@@ -241,12 +365,14 @@ const Hero = () => {
   const spotlightBg = useTransform(
     [springX, springY],
     ([x, y]) =>
-      `radial-gradient(540px circle at ${x}px ${y}px, rgba(16,185,129,0.11), rgba(34,211,238,0.04) 44%, transparent 72%)`
+      `radial-gradient(560px circle at ${x}px ${y}px, rgba(4,120,87,0.14), rgba(20,20,19,0.03) 48%, transparent 74%)`
   );
 
   const handleMouseMove = (e) => {
     if (reduceMotion) return;
+
     const rect = e.currentTarget.getBoundingClientRect();
+
     mouseX.set(e.clientX - rect.left);
     mouseY.set(e.clientY - rect.top);
   };
@@ -254,64 +380,78 @@ const Hero = () => {
   return (
     <section
       onMouseMove={handleMouseMove}
-      className="min-h-screen flex flex-col justify-between relative px-6 pt-24 pb-0 overflow-hidden bg-[#030303] text-white"
+      style={{ backgroundColor: "#E7E4DD", color: "#141413" }}
+      className="w-full max-w-full min-h-screen flex flex-col justify-between relative px-4 sm:px-8 lg:px-10 pt-20 md:pt-24 pb-0 overflow-x-clip bg-[#E7E4DD] text-[#141413]"
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;900&display=swap');
       `}</style>
 
-      {/* 1. Soft 3D Layer */}
-      <div className="absolute inset-0 z-0 opacity-40 pointer-events-none">
+      {/* 3D Background */}
+      <div className="absolute inset-0 z-0 opacity-20 mix-blend-multiply pointer-events-none">
         <Scene3D />
       </div>
 
-      {/* 2. Sweeping Diagonal Auroral Ribbons */}
+      {/* Black-Green & Warm Grey Ambient Ribbons */}
       <motion.div
         aria-hidden="true"
-        className="absolute -top-24 left-[15%] w-[780px] h-[360px] rounded-full z-0 pointer-events-none"
+        className="absolute -top-20 -left-16 w-[740px] h-[380px] rounded-full z-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(110deg, rgba(16,185,129,0.14), rgba(34,211,238,0.08), transparent 72%)",
-          filter: "blur(54px)",
+            "radial-gradient(ellipse 60% 50% at 35% 35%, rgba(4, 120, 87, 0.16), rgba(6, 78, 59, 0.1) 52%, transparent 76%)",
+          filter: "blur(46px)",
         }}
         animate={
           reduceMotion
             ? undefined
             : {
-                x: [-25, 35, -25],
-                y: [0, 18, 0],
+                x: [-15, 25, -15],
+                y: [0, 14, 0],
                 rotate: [-6, 4, -6],
               }
         }
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+        transition={{
+          duration: 15,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
       />
+
       <motion.div
         aria-hidden="true"
-        className="absolute bottom-8 right-[8%] w-[720px] h-[340px] rounded-full z-0 pointer-events-none"
+        className="absolute bottom-8 -right-12 w-[700px] h-[360px] rounded-full z-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(245deg, rgba(20,184,166,0.12), rgba(16,185,129,0.07), transparent 74%)",
-          filter: "blur(60px)",
+            "radial-gradient(ellipse 58% 50% at 60% 55%, rgba(4, 120, 87, 0.15), rgba(20, 20, 19, 0.08) 54%, transparent 76%)",
+          filter: "blur(52px)",
         }}
         animate={
           reduceMotion
             ? undefined
             : {
-                x: [30, -30, 30],
-                y: [12, -16, 12],
-                scale: [1, 1.06, 1],
+                x: [20, -20, 20],
+                y: [10, -14, 10],
+                scale: [1, 1.05, 1],
               }
         }
-        transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}
+        transition={{
+          duration: 19,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
       />
 
-      {/* 3. Animated Topographic Contour Waves with Parallax */}
+      {/* Topographic Charcoal & Emerald Contours */}
       <motion.div
         aria-hidden="true"
         style={
           reduceMotion
             ? undefined
-            : { x: parallaxX, y: parallaxY, willChange: "transform" }
+            : {
+                x: parallaxX,
+                y: parallaxY,
+                willChange: "transform",
+              }
         }
         className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
       >
@@ -320,15 +460,20 @@ const Hero = () => {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           shapeRendering="geometricPrecision"
-          className="w-full h-full opacity-55"
+          className="w-full h-full opacity-70"
           preserveAspectRatio="xMidYMid slice"
         >
           <defs>
-            <linearGradient id="contourGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="rgba(16,185,129,0.04)" />
-              <stop offset="45%" stopColor="rgba(52,211,153,0.22)" />
-              <stop offset="75%" stopColor="rgba(34,211,238,0.16)" />
-              <stop offset="100%" stopColor="rgba(16,185,129,0.03)" />
+            <linearGradient
+              id="contourGrad"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="0%"
+            >
+              <stop offset="0%" stopColor="rgba(20,20,19,0.09)" />
+              <stop offset="48%" stopColor="rgba(4,120,87,0.28)" />
+              <stop offset="100%" stopColor="rgba(20,20,19,0.09)" />
             </linearGradient>
           </defs>
 
@@ -337,14 +482,18 @@ const Hero = () => {
               key={index}
               d={d}
               stroke="url(#contourGrad)"
-              strokeWidth={index % 2 === 0 ? "1.25" : "0.9"}
-              initial={reduceMotion ? false : { pathLength: 0.75, opacity: 0.45 }}
+              strokeWidth={index % 2 === 0 ? "1.35" : "1"}
+              initial={
+                reduceMotion
+                  ? false
+                  : { pathLength: 0.85, opacity: 0.6 }
+              }
               animate={
                 reduceMotion
                   ? undefined
                   : {
                       y: [0, index % 2 === 0 ? -12 : 12, 0],
-                      opacity: [0.45, 0.85, 0.45],
+                      opacity: [0.5, 0.82, 0.5],
                     }
               }
               transition={{
@@ -358,7 +507,7 @@ const Hero = () => {
         </svg>
       </motion.div>
 
-      {/* 4. Cursor-Reactive Spotlight */}
+      {/* Subtle Emerald & Warm Grey Spotlight Sheen */}
       {!reduceMotion && (
         <motion.div
           aria-hidden="true"
@@ -367,38 +516,35 @@ const Hero = () => {
         />
       )}
 
-      {/* 5. Top & Bottom Edge Vignettes */}
-      <div
-        aria-hidden="true"
-        className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-[#030303] to-transparent z-10 pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#030303] via-[#030303]/75 to-transparent z-10 pointer-events-none"
-      />
+      {/* Main Hero Container */}
+      <div className="relative z-20 flex-1 w-full max-w-[1440px] 2xl:max-w-[1560px] mx-auto flex flex-col justify-center py-3 lg:py-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-stretch">
 
-      {/* Main Dashboard Hero Container */}
-      <div className="relative z-20 w-full max-w-6xl mx-auto my-auto py-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Rail */}
+          {/* LEFT RAIL */}
           <motion.aside
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-3 space-y-4"
+            className="lg:col-span-3 flex flex-col justify-between gap-4 min-w-0"
           >
-            <div className="rounded-2xl bg-[#09090b]/90 border border-white/[0.09] p-4 backdrop-blur-xl shadow-xl">
-              <p className="font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-400 mb-2.5">
+            {/* DEV STATS */}
+            <div className="rounded-2xl bg-white border border-emerald-900/20 p-4 xl:p-5 backdrop-blur-xl shadow-[0_8px_28px_rgba(6,24,18,0.06)]">
+              <div className="h-[2px] w-12 rounded-full bg-gradient-to-r from-[#141413] to-emerald-700 mb-2.5" />
+              <p className="font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-800 mb-2.5">
                 DEV STATS
               </p>
-              <div className="space-y-1.5 font-['JetBrains_Mono'] text-[11px] text-zinc-300">
+
+              <div className="space-y-1.5 font-['JetBrains_Mono'] text-[11px] xl:text-xs text-[#141413]">
                 {DEV_STATS.map((stat) => (
                   <div
                     key={stat.label}
                     className="flex items-center justify-between gap-2"
                   >
-                    <span className="text-zinc-500">{stat.label}:</span>
-                    <span className="text-zinc-100 font-medium text-right">
+                    <span className="text-[#5C5952]">
+                      {stat.label}:
+                    </span>
+
+                    <span className="text-emerald-950 font-semibold text-right">
                       {stat.value}
                     </span>
                   </div>
@@ -406,29 +552,47 @@ const Hero = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#09090b]/90 border border-white/[0.09] p-4 backdrop-blur-xl shadow-xl">
-              <p className="font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-400 mb-3">
+            {/* SKILLS */}
+            <div className="flex-1 rounded-2xl bg-white border border-emerald-900/20 p-4 xl:p-5 backdrop-blur-xl shadow-[0_8px_28px_rgba(6,24,18,0.06)] flex flex-col justify-center">
+              <div className="h-[2px] w-12 rounded-full bg-gradient-to-r from-[#141413] to-emerald-700 mb-2.5" />
+              <p className="font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-800 mb-3">
                 LATEST SKILLS
               </p>
+
               <div className="flex flex-wrap gap-1.5">
-                {LATEST_SKILLS.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08] font-['JetBrains_Mono'] text-[10px] text-zinc-200 hover:border-emerald-400/40 transition-colors"
-                  >
-                    {skill}
-                  </span>
-                ))}
+                {LATEST_SKILLS.map((skill) => {
+                  const SkillIcon = skill.icon;
+
+                  return (
+                    <span
+                      key={skill.name}
+                      className="group inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-emerald-900/15 shadow-[0_2px_6px_rgba(20,20,19,0.04)] font-['JetBrains_Mono'] text-[10px] xl:text-[11px] font-semibold text-[#141413] hover:border-emerald-700/60 hover:bg-emerald-50/70 hover:-translate-y-0.5 transition-all"
+                    >
+                      <span className="w-4 h-4 rounded-md bg-[#F4F3EF] group-hover:bg-emerald-800/15 border border-[#141413]/12 flex items-center justify-center shrink-0 transition-colors">
+                        <SkillIcon
+                          className={`w-2.5 h-2.5 ${skill.color}`}
+                          strokeWidth={2.2}
+                        />
+                      </span>
+
+                      <span>{skill.name}</span>
+                    </span>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#09090b]/90 border border-white/[0.09] p-4 backdrop-blur-xl shadow-xl">
-              <p className="font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-400 mb-3">
+            {/* CONNECT */}
+            <div className="rounded-2xl bg-white border border-emerald-900/20 p-4 xl:p-5 backdrop-blur-xl shadow-[0_8px_28px_rgba(6,24,18,0.06)]">
+              <div className="h-[2px] w-12 rounded-full bg-gradient-to-r from-[#141413] to-emerald-700 mb-2.5" />
+              <p className="font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-800 mb-3">
                 CONNECT
               </p>
+
               <div className="space-y-2">
                 {CONNECT_LINKS.map((item) => {
                   const Icon = item.icon;
+
                   return (
                     <a
                       key={item.label}
@@ -436,20 +600,23 @@ const Hero = () => {
                       target={item.external ? "_blank" : undefined}
                       rel={item.external ? "noopener noreferrer" : undefined}
                       title={item.handle}
-                      className="group flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-emerald-400/45 hover:bg-emerald-500/[0.07] transition-all"
+                      className="group flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl bg-white border border-emerald-900/15 hover:border-emerald-700/60 hover:bg-emerald-50/70 transition-all"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <Icon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <Icon className="w-3.5 h-3.5 text-emerald-800 shrink-0" />
+
                         <div className="min-w-0">
-                          <p className="font-['JetBrains_Mono'] text-[11px] font-medium text-zinc-100 group-hover:text-emerald-300 transition-colors">
+                          <p className="font-['JetBrains_Mono'] text-[11px] font-semibold text-[#141413] group-hover:text-emerald-800 transition-colors">
                             {item.label}
                           </p>
-                          <p className="font-['JetBrains_Mono'] text-[9px] text-zinc-500 truncate">
+
+                          <p className="font-['JetBrains_Mono'] text-[9px] text-[#5C5952] truncate">
                             {item.handle}
                           </p>
                         </div>
                       </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-emerald-300 shrink-0 transition-colors" />
+
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#5C5952] group-hover:text-emerald-800 shrink-0 transition-colors" />
                     </a>
                   );
                 })}
@@ -457,126 +624,105 @@ const Hero = () => {
             </div>
           </motion.aside>
 
-          {/* Right Main Area */}
-          <div className="lg:col-span-9 space-y-6">
+          {/* RIGHT MAIN AREA */}
+          <div className="lg:col-span-9 flex min-w-0">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65 }}
-              className="flex flex-col sm:flex-row sm:items-center gap-5 rounded-3xl bg-[#09090b]/80 border border-white/[0.08] p-5 sm:p-6 backdrop-blur-xl"
+              className="relative w-full min-w-0 flex flex-col md:flex-row md:items-center gap-6 sm:gap-10 xl:gap-14 rounded-3xl bg-white border border-emerald-900/20 p-6 sm:p-10 xl:p-14 backdrop-blur-xl shadow-[0_12px_36px_rgba(6,24,18,0.08)] overflow-hidden"
             >
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-full p-[2px] bg-gradient-to-br from-emerald-400 via-teal-300 to-emerald-700 shadow-lg shadow-emerald-950/40">
-                <div className="w-full h-full rounded-full bg-zinc-950 overflow-hidden flex items-center justify-center relative">
-                  <span className="text-2xl font-black text-emerald-300 font-['Space_Grotesk']">
-                    DV
-                  </span>
-                  <img
-                    src="/profile.png"
-                    alt="Moazzam Butt"
-                    loading="eager"
-                    decoding="async"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                    className="absolute inset-0 w-full h-full object-cover object-top"
-                  />
+              {/* Soft Emerald Glow inside Main Hero Card */}
+              <div
+                aria-hidden="true"
+                className="absolute -top-24 -right-24 w-80 h-80 rounded-full pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(4, 120, 87, 0.14) 0%, rgba(6, 78, 59, 0.06) 45%, transparent 72%)",
+                }}
+              />
+
+              {/* PROFILE IMAGE */}
+              <div className="relative w-32 h-32 sm:w-44 sm:h-44 xl:w-52 xl:h-52 shrink-0 rounded-full p-[3px] bg-gradient-to-br from-[#07120E] via-emerald-700 to-emerald-950 shadow-[0_14px_34px_rgba(6,24,18,0.22)]">
+                <div className="w-full h-full rounded-full bg-white p-[3px] overflow-hidden flex items-center justify-center relative">
+                  <div className="w-full h-full rounded-full overflow-hidden relative bg-white flex items-center justify-center">
+                    <span className="text-4xl xl:text-5xl font-black text-[#141413] font-['Space_Grotesk']">
+                      DV
+                    </span>
+
+                    <img
+                      src="/profile.png"
+                      alt="Moazzam Butt"
+                      loading="eager"
+                      decoding="sync"
+                      fetchPriority="high"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                      className="absolute inset-0 w-full h-full object-cover object-[50%_18%] scale-[1.22] transform-gpu"
+                    />
+                  </div>
                 </div>
               </div>
 
-              <div className="flex-1 min-w-0">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/[0.08] border border-emerald-400/25 text-emerald-300 font-['JetBrains_Mono'] text-[10px] tracking-wider uppercase mb-2">
-                  <Code2 className="w-3 h-3" />
-                  <Typewriter text="AI-Augmented Web Developer" delay={50} />
-                </div>
-
-                <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white font-['Space_Grotesk'] leading-none mb-2">
-                  <ScrambleText text="DEV VERSE" startDelay={220} speed={30} />
-                  <span className="text-emerald-400 font-light"> //</span>
-                </h1>
-
-                <p className="font-['JetBrains_Mono'] text-xs sm:text-sm uppercase tracking-wider text-zinc-200 font-semibold mb-1">
-                  FULL-STACK &amp; AI DEVELOPER · MOAZZAM BUTT
-                </p>
-                <p className="text-xs sm:text-sm text-zinc-400">
-                  Crafting modern web apps, intelligent AI tools, and clean
-                  interfaces with precision.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* 3-Column Featured Showcase Cards */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-4"
-            >
-              {FEATURED_CARDS.map((card, idx) => (
-                <a
-                  key={card.code}
-                  href={`#${card.targetId}`}
-                  onClick={(e) => scrollToProject(e, card.targetId)}
-                  className="group rounded-2xl bg-[#09090b]/90 hover:bg-[#0d0e11] border border-white/[0.09] hover:border-emerald-400/45 p-4 transition-all duration-300 flex flex-col justify-between shadow-xl cursor-pointer"
+              {/* PROFILE CONTENT */}
+              <div className="relative flex-1 min-w-0 rounded-2xl bg-white p-2 sm:p-6 overflow-hidden">
+                {/* ASTERISK */}
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:block absolute top-[28%] right-[22%] font-['JetBrains_Mono'] text-2xl xl:text-3xl font-black text-emerald-800 select-none pointer-events-none"
                 >
-                  <div>
-                    <div
-                      style={{ background: card.previewStyle }}
-                      className="relative h-28 rounded-xl border border-white/[0.07] mb-3.5 p-3 flex items-end justify-between overflow-hidden"
-                    >
-                      {card.image && (
-                        <>
-                          <img
-                            src={card.image}
-                            alt={card.title}
-                            loading="eager"
-                            decoding="async"
-                            onError={(e) => {
-                              e.currentTarget.style.display = "none";
-                            }}
-                            className="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
-                        </>
-                      )}
+                  *
+                </span>
 
-                      <span className="relative z-10 inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-[9px] text-emerald-300/95 bg-black/65 backdrop-blur-sm px-2.5 py-1 rounded-md border border-white/[0.1]">
-                        {idx === 0 && <Sparkles className="w-3 h-3" />}
-                        {idx === 1 && <Terminal className="w-3 h-3" />}
-                        {idx === 2 && <ShoppingBag className="w-3 h-3" />}
-                        <span>{card.code}</span>
-                      </span>
+                <div className="relative z-10 min-w-0">
+                  {/* BADGE */}
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-800/35 text-emerald-950 font-['JetBrains_Mono'] text-[11px] xl:text-xs font-bold tracking-wider uppercase mb-4 shadow-2xs">
+                    <Code2 className="w-3.5 h-3.5 text-emerald-800" />
 
-                      <span className="relative z-10 w-7 h-7 rounded-lg bg-black/65 backdrop-blur-sm border border-emerald-400/40 flex items-center justify-center font-['JetBrains_Mono'] text-[10px] font-bold text-emerald-300">
-                        {card.badge}
-                      </span>
-                    </div>
-
-                    <div className="flex items-start justify-between gap-2 mb-1.5">
-                      <h2 className="text-sm font-bold text-white font-['Space_Grotesk'] tracking-tight group-hover:text-emerald-300 transition-colors">
-                        {card.title}
-                      </h2>
-                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-zinc-500 group-hover:text-emerald-300 transition-colors" />
-                    </div>
-
-                    <p className="text-xs text-zinc-400 leading-relaxed mb-3">
-                      {card.desc}
-                    </p>
+                    <Typewriter
+                      text="AI-Augmented Web Developer"
+                      delay={50}
+                    />
                   </div>
 
-                  <div className="pt-2.5 border-t border-white/[0.06] font-['JetBrains_Mono'] text-[10px] text-zinc-400 flex items-center gap-1.5">
-                    <Layers className="w-3 h-3 text-emerald-400 shrink-0" />
-                    <span className="truncate">{card.stack}</span>
-                  </div>
-                </a>
-              ))}
+                  {/* HEADING */}
+                  <h1 className="text-4xl sm:text-6xl xl:text-7xl font-black tracking-tight font-['Space_Grotesk'] leading-none mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#141413] via-emerald-900 to-emerald-700">
+                    <ScrambleText text="DEV VERSE" startDelay={180} speed={28} />
+                  </h1>
+
+                  {/* SUBTITLE */}
+                  <p className="font-['JetBrains_Mono'] text-xs sm:text-sm xl:text-base uppercase tracking-wider text-emerald-900 font-bold mb-2.5">
+                    FULL-STACK &amp; AI DEVELOPER · MOAZZAM BUTT
+                  </p>
+
+                  {/* DESCRIPTION — GSAP CLIP-PATH WRITE ANIMATION */}
+                  <DescriptionStrokeWrite reduceMotion={reduceMotion} />
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Tech Carousel */}
-      <div className="w-full relative z-20 mt-4 mb-2">
-        <TechCarousel />
+      {/* ================= FULL-WIDTH BLACK-GREEN BOTTOM RIBBON BAND ================= */}
+      <div
+        aria-hidden="true"
+        className="-mx-4 sm:-mx-8 lg:-mx-10 relative h-12 md:h-14 mt-6 z-20 overflow-hidden border-y border-emerald-500/25 shadow-[0_-8px_24px_rgba(6,24,18,0.18)]"
+        style={{
+          background:
+            "linear-gradient(95deg, #07120E 0%, #09251B 28%, #064E3B 58%, #047857 82%, #081812 100%)",
+        }}
+      >
+        <div
+          className="absolute inset-0 opacity-40 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 55% 120% at 52% 50%, rgba(16, 185, 129, 0.35), transparent 72%)",
+          }}
+        />
+        <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#141413] via-emerald-400/70 to-[#141413]" />
+        <div className="absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-emerald-950 via-emerald-600/80 to-emerald-950" />
       </div>
     </section>
   );

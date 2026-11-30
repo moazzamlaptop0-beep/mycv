@@ -44,30 +44,33 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative py-16 px-6 border-t border-white/[0.08] bg-[#030303] text-white overflow-hidden">
+    <footer
+      style={{ backgroundColor: "#E7E4DD", color: "#141413" }}
+      className="relative py-14 px-6 border-t border-[#141413]/12 bg-[#E7E4DD] text-[#141413] overflow-hidden"
+    >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;900&display=swap');
       `}</style>
 
-      {/* Background Ambient Glow */}
+      {/* Background Warm Stone & Emerald Wash */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[520px] h-[220px] bg-emerald-500/[0.07] blur-[110px] pointer-events-none"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[520px] h-[220px] bg-emerald-700/[0.06] blur-[110px] pointer-events-none"
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 mb-14">
+      <div className="relative z-10 max-w-6xl mx-auto rounded-[2rem] border border-[#141413]/12 bg-[#F4F2EC]/95 p-7 sm:p-10 shadow-[0_12px_34px_rgba(20,20,19,0.05)]">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 mb-10">
           {/* Brand Block */}
           <div className="space-y-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 bg-emerald-400 text-[#030303] flex items-center justify-center rounded-lg font-['Space_Grotesk'] font-black text-lg">
+              <div className="w-8 h-8 bg-[#141413] text-[#FAF8F3] flex items-center justify-center rounded-lg font-['Space_Grotesk'] font-black text-lg">
                 DV
               </div>
-              <h2 className="text-2xl font-black text-white font-['Space_Grotesk'] tracking-tight uppercase">
+              <h2 className="text-2xl font-black text-[#141413] font-['Space_Grotesk'] tracking-tight uppercase">
                 DEV VERSE
               </h2>
             </div>
-            <p className="max-w-xs text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            <p className="max-w-xs text-xs sm:text-sm text-[#4A4843] leading-relaxed">
               Architecting modern web experiences, intelligent AI tools, and
               clean, responsive interfaces.
             </p>
@@ -76,16 +79,16 @@ const Footer = () => {
           {/* Navigation & Socials */}
           <div className="grid grid-cols-2 gap-10 sm:gap-14">
             <div className="space-y-3.5">
-              <p className="text-[10px] font-['JetBrains_Mono'] text-emerald-400 uppercase tracking-[0.25em]">
+              <p className="text-[10px] font-['JetBrains_Mono'] font-semibold text-emerald-800 uppercase tracking-[0.25em]">
                 Navigation
               </p>
-              <ul className="space-y-2 text-xs font-['JetBrains_Mono'] text-zinc-400">
+              <ul className="space-y-2 text-xs font-['JetBrains_Mono'] text-[#4A4843]">
                 {FOOTER_NAV.map((item) => (
                   <li key={item.label}>
                     <a
                       href={item.href}
                       onClick={(e) => handleNavJump(e, item.href)}
-                      className="hover:text-emerald-400 transition-colors inline-block py-0.5"
+                      className="hover:text-emerald-800 font-medium transition-colors inline-block py-0.5"
                     >
                       {item.label}
                     </a>
@@ -95,7 +98,7 @@ const Footer = () => {
             </div>
 
             <div className="space-y-3.5">
-              <p className="text-[10px] font-['JetBrains_Mono'] text-emerald-400 uppercase tracking-[0.25em]">
+              <p className="text-[10px] font-['JetBrains_Mono'] font-semibold text-emerald-800 uppercase tracking-[0.25em]">
                 Connect
               </p>
               <div className="flex items-center gap-3">
@@ -104,7 +107,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub"
-                  className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-zinc-400 hover:text-emerald-300 hover:border-emerald-400/45 transition-all"
+                  className="p-2.5 rounded-xl bg-[#FAF8F3] border border-[#141413]/12 text-[#262522] hover:text-white hover:bg-emerald-800 hover:border-emerald-800 transition-all"
                 >
                   <GithubIcon size={17} />
                 </a>
@@ -114,7 +117,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LinkedIn"
-                  className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-zinc-400 hover:text-emerald-300 hover:border-emerald-400/45 transition-all"
+                  className="p-2.5 rounded-xl bg-[#FAF8F3] border border-[#141413]/12 text-[#262522] hover:text-white hover:bg-emerald-800 hover:border-emerald-800 transition-all"
                 >
                   <LinkedinIcon size={17} />
                 </a>
@@ -122,7 +125,7 @@ const Footer = () => {
                 <a
                   href="mailto:moazzam.developer@gmail.com"
                   aria-label="Email"
-                  className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-zinc-400 hover:text-emerald-300 hover:border-emerald-400/45 transition-all"
+                  className="p-2.5 rounded-xl bg-[#FAF8F3] border border-[#141413]/12 text-[#262522] hover:text-white hover:bg-emerald-800 hover:border-emerald-800 transition-all"
                 >
                   <MailIcon size={17} />
                 </a>
@@ -132,27 +135,27 @@ const Footer = () => {
         </div>
 
         {/* Bottom Status Bar */}
-        <div className="pt-8 border-t border-white/[0.08] flex flex-col md:flex-row justify-between items-center gap-5 font-['JetBrains_Mono']">
-          <div className="flex items-center gap-6 text-[10px] text-zinc-500 uppercase tracking-widest">
+        <div className="pt-7 border-t border-[#141413]/10 flex flex-col md:flex-row justify-between items-center gap-5 font-['JetBrains_Mono']">
+          <div className="flex items-center gap-6 text-[10px] text-[#6E6B63] uppercase tracking-widest">
             <span className="flex items-center gap-2">
-              <ShieldCheckIcon size={12} className="text-emerald-400" />
+              <ShieldCheckIcon size={12} className="text-emerald-800" />
               <span>System: Stable</span>
             </span>
             <span className="flex items-center gap-2">
-              <CpuIcon size={12} className="text-cyan-400" />
+              <CpuIcon size={12} className="text-[#141413]" />
               <span>Latency: 24ms</span>
             </span>
           </div>
 
-          <p className="text-[10px] text-zinc-500 uppercase tracking-widest text-center">
+          <p className="text-[10px] text-[#6E6B63] uppercase tracking-widest text-center">
             © {currentYear} DEV VERSE | Built by{" "}
-            <span className="text-zinc-200 font-semibold">Moazzam Butt</span>
+            <span className="text-[#141413] font-semibold">Moazzam Butt</span>
           </p>
 
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex items-center gap-1.5 text-[10px] text-zinc-400 hover:text-emerald-300 uppercase tracking-widest transition-all group cursor-pointer"
+            className="flex items-center gap-1.5 text-[10px] text-[#262522] hover:text-emerald-800 font-semibold uppercase tracking-widest transition-all group cursor-pointer"
           >
             <span>Back to Top</span>
             <ArrowUpRightIcon

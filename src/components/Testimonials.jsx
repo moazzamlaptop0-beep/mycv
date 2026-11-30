@@ -11,9 +11,9 @@ const experiences = [
     isCurrent: true,
     accent: "emerald",
     leftGradient:
-      "linear-gradient(125deg, #030303 18%, #064e3b 58%, #10b981 100%)",
-    borderColor: "rgba(16, 185, 129, 0.45)",
-    glowShadow: "0 0 40px -12px rgba(16, 185, 129, 0.25)",
+      "linear-gradient(125deg, #141413 18%, #064e3b 62%, #047857 100%)",
+    borderColor: "rgba(4, 120, 87, 0.55)",
+    glowShadow: "0 14px 34px -10px rgba(20, 20, 19, 0.16)",
     description:
       "Learning and strengthening core frontend fundamentals at Systems Limited—clearing concepts across HTML, CSS, JavaScript, and React while building hands-on mini-apps for every topic covered.",
     highlights: ["HTML & CSS", "JavaScript & React", "Topic-Based Mini Apps"],
@@ -32,9 +32,9 @@ const experiences = [
     isCurrent: false,
     accent: "teal",
     leftGradient:
-      "linear-gradient(125deg, #030303 18%, #134e4a 58%, #14b8a6 100%)",
-    borderColor: "rgba(20, 184, 166, 0.35)",
-    glowShadow: "0 0 40px -12px rgba(20, 184, 166, 0.18)",
+      "linear-gradient(125deg, #141413 18%, #134e4a 62%, #0f766e 100%)",
+    borderColor: "rgba(15, 118, 110, 0.45)",
+    glowShadow: "0 14px 34px -10px rgba(20, 20, 19, 0.14)",
     description:
       "Engineered an automated IVR system with a custom backend demo and architected a real-time React Flow monitoring dashboard that significantly streamlined internal backend demonstrations.",
     highlights: ["DevOps Infrastructure", "React Flow", "IVR Automation"],
@@ -48,13 +48,13 @@ const experiences = [
 ];
 
 const WindowChrome = ({ tab }) => (
-  <div className="flex items-center justify-between px-5 py-3 border-b border-white/5 bg-black/40">
+  <div className="flex items-center justify-between px-5 py-3 border-b border-[#141413]/10 bg-[#ECE9E1]/90">
     <div className="flex items-center gap-2">
-      <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
-      <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
-      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
+      <span className="w-2.5 h-2.5 rounded-full bg-rose-600/75" />
+      <span className="w-2.5 h-2.5 rounded-full bg-amber-600/75" />
+      <span className="w-2.5 h-2.5 rounded-full bg-emerald-700/80" />
     </div>
-    <span className="font-['JetBrains_Mono'] text-[10px] text-slate-400 tracking-wider">
+    <span className="font-['JetBrains_Mono'] text-[10px] text-[#5C5952] font-medium tracking-wider">
       {tab}
     </span>
     <span className="w-10" />
@@ -84,15 +84,18 @@ const Testimonials = () => {
   }, [inView, activeExp]);
 
   return (
-    <section className="pt-2 pb-12 px-6 max-w-6xl mx-auto relative z-10 bg-[#030303]">
+    <section
+      style={{ backgroundColor: "#E7E4DD", color: "#141413" }}
+      className="pt-4 pb-12 px-6 max-w-6xl mx-auto relative z-10 bg-[#E7E4DD] text-[#141413]"
+    >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;900&display=swap');
         @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
         .cursor-blink { animation: blink 1s step-end infinite; }
       `}</style>
 
-      {/* Ambient Emerald Glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-emerald-500/5 blur-[160px] rounded-full pointer-events-none -z-10" />
+      {/* Ambient Warm Stone & Emerald Glow */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-emerald-700/[0.06] blur-[160px] rounded-full pointer-events-none -z-10" />
 
       {/* Section Header */}
       <div className="flex flex-col items-start md:items-center mb-8 md:text-center">
@@ -100,19 +103,19 @@ const Testimonials = () => {
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex items-center gap-2 text-emerald-400 font-['JetBrains_Mono'] text-[10px] mb-2.5 tracking-[0.35em] uppercase bg-emerald-500/5 border border-emerald-500/15 px-4 py-1.5 rounded-full backdrop-blur-md"
+          className="flex items-center gap-2 text-emerald-900 font-['JetBrains_Mono'] font-semibold text-[10px] mb-2.5 tracking-[0.35em] uppercase bg-emerald-800/10 border border-emerald-800/25 px-4 py-1.5 rounded-full backdrop-blur-md"
         >
-          <Terminal className="w-3.5 h-3.5 animate-pulse" />
+          <Terminal className="w-3.5 h-3.5 text-emerald-800" />
           <span>Career Timeline // Archive_02</span>
         </motion.div>
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-5xl md:text-6xl font-black text-white tracking-tight font-['Space_Grotesk']"
+          className="text-5xl md:text-6xl font-black text-[#141413] tracking-tight font-['Space_Grotesk']"
         >
           Work{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400 italic font-serif">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 to-teal-700 italic font-serif">
             Experience.
           </span>
         </motion.h2>
@@ -138,25 +141,25 @@ const Testimonials = () => {
                   background: exp.leftGradient,
                   borderColor: isSelected
                     ? exp.borderColor
-                    : "rgba(255,255,255,0.08)",
+                    : "rgba(20, 20, 19, 0.15)",
                   boxShadow: isSelected ? exp.glowShadow : "none",
                 }}
-                className="lg:col-span-5 relative rounded-[2.25rem] p-7 md:p-8 border transition-all duration-500 flex flex-col justify-between overflow-hidden"
+                className="lg:col-span-5 relative rounded-[2.25rem] p-7 md:p-8 border transition-all duration-500 flex flex-col justify-between overflow-hidden text-white"
               >
-                <div className="absolute inset-0 bg-gradient-to-tr from-black/60 via-transparent to-white/[0.06] pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-black/50 via-transparent to-white/[0.08] pointer-events-none" />
 
                 <div className="relative z-10 flex items-center justify-between gap-2 mb-5">
-                  <span className="font-['JetBrains_Mono'] text-xs text-slate-300/90 tracking-wide">
+                  <span className="font-['JetBrains_Mono'] text-xs text-stone-200 tracking-wide">
                     {exp.period}
                   </span>
 
                   {exp.isCurrent ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/50 border border-emerald-400/40 text-emerald-300 font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/45 border border-emerald-300/45 text-emerald-200 font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-ping" />
                       Active
                     </span>
                   ) : (
-                    <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="w-4 h-4 text-stone-300 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   )}
                 </div>
 
@@ -164,7 +167,7 @@ const Testimonials = () => {
                   <h3 className="text-2xl md:text-[1.75rem] font-bold text-white tracking-tight leading-snug mb-1.5 font-['Space_Grotesk']">
                     {exp.role}
                   </h3>
-                  <p className="text-sm font-medium text-emerald-100/80 font-['JetBrains_Mono']">
+                  <p className="text-sm font-medium text-emerald-200/90 font-['JetBrains_Mono']">
                     {exp.company}
                   </p>
                 </div>
@@ -174,28 +177,28 @@ const Testimonials = () => {
               <div
                 style={{
                   borderColor: isSelected
-                    ? exp.borderColor
-                    : "rgba(255,255,255,0.1)",
+                    ? "rgba(4, 120, 87, 0.45)"
+                    : "rgba(20, 20, 19, 0.12)",
                 }}
-                className="lg:col-span-7 rounded-[2.25rem] p-7 md:p-8 bg-zinc-950/70 backdrop-blur-2xl border transition-all duration-500 flex flex-col justify-between group-hover:bg-zinc-950/90"
+                className="lg:col-span-7 rounded-[2.25rem] p-7 md:p-8 bg-[#F4F2EC]/95 backdrop-blur-2xl border transition-all duration-500 flex flex-col justify-between group-hover:bg-[#FAF8F3] shadow-[0_10px_28px_rgba(20,20,19,0.05)]"
               >
-                <p className="text-slate-300 text-sm md:text-[15px] leading-relaxed mb-5">
+                <p className="text-[#4A4843] text-sm md:text-[15px] leading-relaxed mb-5">
                   {exp.description}
                 </p>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/5">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#141413]/10">
                   <div className="flex flex-wrap gap-2">
                     {exp.highlights.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-slate-300 font-['JetBrains_Mono'] text-[11px]"
+                        className="px-3 py-1 rounded-full bg-[#FAF8F3] border border-[#141413]/12 text-[#262522] font-['JetBrains_Mono'] font-medium text-[11px]"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <span className="font-['JetBrains_Mono'] text-[10px] text-emerald-400/80 uppercase tracking-widest">
+                  <span className="font-['JetBrains_Mono'] font-semibold text-[10px] text-emerald-800 uppercase tracking-widest">
                     {isSelected ? "● Viewing Log" : "Click for Log"}
                   </span>
                 </div>
@@ -211,25 +214,27 @@ const Testimonials = () => {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="rounded-[2rem] bg-zinc-950/80 border border-emerald-500/20 backdrop-blur-3xl overflow-hidden shadow-2xl"
+        className="rounded-[2rem] bg-[#F4F2EC]/95 border border-[#141413]/12 backdrop-blur-3xl overflow-hidden shadow-[0_14px_38px_rgba(20,20,19,0.06)]"
       >
         <WindowChrome tab={`~/logs/${activeExp.logFile}`} />
 
         <div className="p-6 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="font-['JetBrains_Mono'] text-sm flex-1">
-            <p className="text-emerald-400 text-xs mb-2 flex items-center gap-2">
+            <p className="text-emerald-800 font-semibold text-xs mb-2 flex items-center gap-2">
               <Sparkles className="w-3.5 h-3.5" />
               <span>$ {activeExp.logCommand}</span>
             </p>
-            <p className="text-slate-200 text-sm md:text-base leading-relaxed italic">
-              "{typed}"
-              <span className="cursor-blink text-emerald-400 not-italic">▍</span>
+            <p className="text-[#141413] text-sm md:text-base leading-relaxed italic">
+              &ldquo;{typed}&rdquo;
+              <span className="cursor-blink text-emerald-800 not-italic">
+                ▍
+              </span>
             </p>
           </div>
 
-          <div className="shrink-0 md:text-right font-['JetBrains_Mono'] text-[11px] text-slate-400 border-t md:border-t-0 md:border-l border-white/10 pt-4 md:pt-0 md:pl-6 space-y-1">
-            <p className="text-emerald-400 font-semibold">{activeExp.author}</p>
-            <p className="text-slate-500">{activeExp.org}</p>
+          <div className="shrink-0 md:text-right font-['JetBrains_Mono'] text-[11px] text-[#5C5952] border-t md:border-t-0 md:border-l border-[#141413]/10 pt-4 md:pt-0 md:pl-6 space-y-1">
+            <p className="text-emerald-800 font-semibold">{activeExp.author}</p>
+            <p className="text-[#6E6B63]">{activeExp.org}</p>
           </div>
         </div>
       </motion.div>
