@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Layout,
@@ -9,6 +9,8 @@ import {
   Code2,
   Award,
   ShieldCheck,
+  Play,
+  Pause,
 } from "lucide-react";
 
 const skills = [
@@ -53,6 +55,15 @@ const skills = [
   },
 ];
 
+const ribbonItems = [
+  "FULL-STACK ENGINEERING",
+  "REACT & MOTION UI",
+  "FASTAPI & POSTGRESQL",
+  "APPLIED AI & VISION",
+  "CLEAN ARCHITECTURE",
+  "SHIPPING REAL PRODUCTS",
+];
+
 const certifications = [
   {
     code: "LFEL1004",
@@ -71,6 +82,9 @@ const certifications = [
     icon: Award,
   },
 ];
+
+const AUTO_PLAY_MS = 4500;
+const TICK_MS = 50;
 
 const handleContactClick = (e) => {
   const target =
@@ -91,9 +105,38 @@ const handleContactClick = (e) => {
 
 const About = () => {
   const [active, setActive] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const progressRef = useRef(0);
 
+  const isAutoPlaying = !isPaused && !isHovered;
   const current = skills[active];
   const ActiveIcon = current.icon;
+
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+
+    const timer = setInterval(() => {
+      const next = progressRef.current + (TICK_MS / AUTO_PLAY_MS) * 100;
+      if (next >= 100) {
+        progressRef.current = 0;
+        setProgress(0);
+        setActive((curr) => (curr + 1) % skills.length);
+      } else {
+        progressRef.current = next;
+        setProgress(next);
+      }
+    }, TICK_MS);
+
+    return () => clearInterval(timer);
+  }, [isAutoPlaying]);
+
+  const handleSelectSkill = (index) => {
+    setActive(index);
+    progressRef.current = 0;
+    setProgress(0);
+  };
 
   return (
     <section
@@ -103,28 +146,64 @@ const About = () => {
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;900&display=swap');
+
+        @keyframes ribbonMarquee {
+          0% { transform: translateX(0%); }
+          100% { transform: translateX(-50%); }
+        }
+
+        .ribbon-track {
+          display: flex;
+          width: max-content;
+          animation: ribbonMarquee 26s linear infinite;
+        }
+
+        .ribbon-band:hover .ribbon-track {
+          animation-play-state: paused;
+        }
       `}</style>
 
-      {/* ================= FULL-WIDTH BLACK-GREEN TOP RIBBON BAND ================= */}
+      {/* ================= FULL-WIDTH MARQUEE GREEN RIBBON BAND ================= */}
       <div
-        aria-hidden="true"
-        className="relative w-full h-12 md:h-14 mb-6 md:mb-8 z-20 overflow-hidden border-y border-emerald-500/25 shadow-[0_10px_28px_rgba(6,24,18,0.22)]"
+        className="ribbon-band relative w-full h-11 md:h-12 mb-6 md:mb-8 z-20 overflow-hidden border-y border-emerald-500/25 shadow-[0_10px_28px_rgba(6,24,18,0.22)] flex items-center"
         style={{
           background:
             "linear-gradient(95deg, #07120E 0%, #09251B 28%, #064E3B 58%, #047857 82%, #081812 100%)",
         }}
       >
-        {/* Subtle emerald sheen along the ribbon */}
+        {/* Subtle emerald sheen */}
         <div
-          className="absolute inset-0 opacity-40 pointer-events-none"
+          aria-hidden="true"
+          className="absolute inset-0 opacity-35 pointer-events-none"
           style={{
             background:
               "radial-gradient(ellipse 55% 120% at 52% 50%, rgba(16, 185, 129, 0.35), transparent 72%)",
           }}
         />
         {/* Crisp top & bottom accent lines */}
-        <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#141413] via-emerald-400/70 to-[#141413]" />
-        <div className="absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-emerald-950 via-emerald-600/80 to-emerald-950" />
+        <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#141413] via-emerald-400/70 to-[#141413]" />
+        <div className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-emerald-950 via-emerald-500/70 to-emerald-950" />
+
+        {/* Scrolling Marquee Content */}
+        <div className="ribbon-track relative z-10 items-center">
+          {[0, 1].map((loopIndex) => (
+            <div
+              key={loopIndex}
+              aria-hidden={loopIndex === 1}
+              className="flex items-center shrink-0"
+            >
+              {ribbonItems.map((item) => (
+                <span
+                  key={`${loopIndex}-${item}`}
+                  className="inline-flex items-center gap-6 px-6 font-['JetBrains_Mono'] text-[10px] md:text-[11px] tracking-[0.26em] uppercase text-emerald-100/85 font-medium whitespace-nowrap"
+                >
+                  <span>{item}</span>
+                  <span className="w-1.5 h-1.5 rotate-45 bg-emerald-400/80" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* ================= WARM GREY + BLACK-EMERALD BACKGROUND SYSTEM ================= */}
@@ -279,12 +358,16 @@ const About = () => {
 
           <p className="max-w-md text-sm leading-[1.85] text-[#4A4843] md:ml-auto">
             A practical mix of frontend craft, backend systems, and applied AI.
-            Select a track to inspect how I approach each layer.
+            Auto-cycles smoothly — hover or pause anytime to inspect a track.
           </p>
         </div>
 
         {/* ================= SKILLS EXPLORER ================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-[0.88fr_1.5fr] border border-[#141413]/14 rounded-[2rem] overflow-hidden bg-[#DDD8CE]/95 backdrop-blur-xl shadow-[0_14px_38px_rgba(20,20,19,0.06)]">
+        <div
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          className="grid grid-cols-1 lg:grid-cols-[0.88fr_1.5fr] border border-[#141413]/14 rounded-[2rem] overflow-hidden bg-[#DDD8CE]/95 backdrop-blur-xl shadow-[0_14px_38px_rgba(20,20,19,0.06)]"
+        >
           {/* Left Navigation */}
           <div className="border-b lg:border-b-0 lg:border-r border-[#141413]/12 flex flex-col justify-between bg-[#D2CDC2]/85">
             <div className="p-6 md:p-7">
@@ -304,7 +387,7 @@ const About = () => {
                     <button
                       key={skill.fileName}
                       type="button"
-                      onClick={() => setActive(index)}
+                      onClick={() => handleSelectSkill(index)}
                       className={`w-full text-left p-4 md:p-5 rounded-2xl border transition-all duration-300 ${
                         isActive
                           ? "bg-[#E6E2D8] border-emerald-800/45 shadow-xs"
@@ -346,11 +429,14 @@ const About = () => {
                         />
                       </div>
 
+                      {/* Auto-play Progress Track on Active Item */}
                       {isActive && (
-                        <motion.div
-                          layoutId="activeSkillLine"
-                          className="h-[2px] bg-emerald-800 mt-4 rounded-full"
-                        />
+                        <div className="h-[2.5px] w-full bg-[#141413]/10 mt-4 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-emerald-800 rounded-full transition-[width] duration-75 ease-linear"
+                            style={{ width: `${Math.min(progress, 100)}%` }}
+                          />
+                        </div>
                       )}
                     </button>
                   );
@@ -358,8 +444,17 @@ const About = () => {
               </div>
             </div>
 
-            <div className="px-7 py-4 border-t border-[#141413]/12 flex justify-between font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#6E6B63]">
-              <span>Selected Track</span>
+            <div className="px-7 py-4 border-t border-[#141413]/12 flex justify-between items-center font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#6E6B63]">
+              <span className="inline-flex items-center gap-2">
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    isAutoPlaying
+                      ? "bg-emerald-700 animate-pulse"
+                      : "bg-[#8A857A]"
+                  }`}
+                />
+                {isPaused ? "Paused" : isHovered ? "Hover Paused" : "Auto-Play"}
+              </span>
               <span className="text-emerald-800 font-semibold">
                 0{active + 1} / 03
               </span>
@@ -432,25 +527,39 @@ const About = () => {
               </motion.div>
             </AnimatePresence>
 
-            <div className="relative z-10 mt-10 pt-5 border-t border-[#141413]/12 flex justify-between items-center">
+            <div className="relative z-10 mt-10 pt-5 border-t border-[#141413]/12 flex justify-between items-center gap-4">
               <span className="font-['JetBrains_Mono'] text-[10px] tracking-[0.2em] text-[#6E6B63] uppercase">
                 Continuously Iterating
               </span>
 
-              <div className="flex gap-2">
-                {skills.map((_, index) => (
-                  <button
-                    key={index}
-                    type="button"
-                    onClick={() => setActive(index)}
-                    aria-label={`Select skill ${index + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      active === index
-                        ? "w-8 bg-emerald-800"
-                        : "w-2 bg-[#B5AFA2] hover:bg-[#938D80]"
-                    }`}
-                  />
-                ))}
+              <div className="flex items-center gap-4">
+                {/* Play / Pause Button */}
+                <button
+                  type="button"
+                  onClick={() => setIsPaused((prev) => !prev)}
+                  aria-label={isPaused ? "Resume auto-play" : "Pause auto-play"}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#141413]/16 bg-[#D2CDC2] hover:border-emerald-800/50 hover:text-emerald-800 font-['JetBrains_Mono'] text-[10px] uppercase tracking-wider text-[#262522] transition cursor-pointer"
+                >
+                  {isPaused ? <Play size={11} /> : <Pause size={11} />}
+                  <span>{isPaused ? "Play" : "Pause"}</span>
+                </button>
+
+                {/* Indicator Dots */}
+                <div className="flex gap-2">
+                  {skills.map((_, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      onClick={() => handleSelectSkill(index)}
+                      aria-label={`Select skill ${index + 1}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        active === index
+                          ? "w-8 bg-emerald-800"
+                          : "w-2 bg-[#B5AFA2] hover:bg-[#938D80]"
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>

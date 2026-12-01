@@ -301,6 +301,17 @@ const Hero = () => {
     cardNormY.set(0);
   };
 
+  const handleScrollTo = (e, targetId) => {
+    const el = document.getElementById(targetId);
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    }
+  };
+
   const leftCardVariants = {
     hidden: { opacity: 0, x: -18, y: 8 },
     visible: (i) => ({
@@ -657,7 +668,7 @@ const Hero = () => {
               {/* ================= HERO BODY: LEFT CONTENT + RIGHT CUTOUT PORTRAIT ================= */}
               <div className="relative z-10 flex-1 grid grid-cols-1 md:grid-cols-12 items-stretch">
                 {/* LEFT COLUMN: TYPOGRAPHY + CTA */}
-                <div className="md:col-span-7 xl:col-span-7 flex flex-col justify-center px-6 sm:px-10 xl:px-12 pt-8 sm:pt-10 pb-6 md:pb-10 xl:pb-12 min-w-0">
+                <div className="md:col-span-7 xl:col-span-7 flex flex-col justify-center pl-6 sm:pl-10 xl:pl-12 pr-6 md:pr-2 pt-8 sm:pt-10 pb-6 md:pb-10 xl:pb-12 min-w-0">
                   {/* BADGE */}
                   <motion.div
                     initial={reduceMotion ? false : { opacity: 0, y: 10 }}
@@ -687,7 +698,7 @@ const Hero = () => {
                     FULL-STACK &amp; AI DEVELOPER · MOAZZAM BUTT
                   </motion.p>
 
-                  {/* DESCRIPTION */}
+                  {/* DESCRIPTION — ORIGINAL WIDE FLOW */}
                   <motion.p
                     initial={
                       reduceMotion
@@ -696,13 +707,11 @@ const Hero = () => {
                     }
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     transition={{ duration: 0.65, delay: 0.45 }}
-                    className="max-w-lg font-['Space_Grotesk'] text-base sm:text-lg xl:text-xl font-semibold text-[#2A2926] leading-snug mb-7"
+                    className="max-w-2xl font-['Space_Grotesk'] text-lg sm:text-xl xl:text-2xl font-semibold text-[#2A2926] leading-relaxed mb-7"
                   >
                     Crafting modern web apps, intelligent AI tools, and clean
                     interfaces with{" "}
-                    <span className="text-emerald-800 underline decoration-emerald-700/40 decoration-2 underline-offset-4">
-                      precision.
-                    </span>
+                    <span className="text-emerald-800">precision.</span>
                   </motion.p>
 
                   {/* ACTION ROW */}
@@ -716,6 +725,7 @@ const Hero = () => {
                       whileHover={reduceMotion ? undefined : { y: -2 }}
                       whileTap={reduceMotion ? undefined : { scale: 0.98 }}
                       href="#projects"
+                      onClick={(e) => handleScrollTo(e, "projects")}
                       className="group inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#141413] text-[#FAF8F3] font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-widest hover:bg-emerald-800 transition-colors shadow-[0_10px_24px_rgba(6,24,18,0.18)]"
                     >
                       <FolderGit2 className="w-3.5 h-3.5 text-emerald-400" />
@@ -726,7 +736,8 @@ const Hero = () => {
                     <motion.a
                       whileHover={reduceMotion ? undefined : { y: -2 }}
                       whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-                      href="mailto:moazzam.developer@gmail.com"
+                      href="#contact"
+                      onClick={(e) => handleScrollTo(e, "contact")}
                       className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#141413]/15 text-[#141413] font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-widest hover:border-emerald-800 hover:text-emerald-900 transition-colors shadow-2xs"
                     >
                       <Mail className="w-3.5 h-3.5 text-emerald-800" />
