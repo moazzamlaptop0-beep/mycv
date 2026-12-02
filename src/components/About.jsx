@@ -55,13 +55,10 @@ const skills = [
   },
 ];
 
-const ribbonItems = [
-  "FULL-STACK ENGINEERING",
-  "REACT & MOTION UI",
-  "FASTAPI & POSTGRESQL",
-  "APPLIED AI & VISION",
-  "CLEAN ARCHITECTURE",
-  "SHIPPING REAL PRODUCTS",
+const DOSSIER_JUMPS = [
+  { label: "01. Bio", targetId: "about-bio" },
+  { label: "02. Core Stack", targetId: "skills" },
+  { label: "03. Credentials", targetId: "certifications" },
 ];
 
 const certifications = [
@@ -85,6 +82,15 @@ const certifications = [
 
 const AUTO_PLAY_MS = 4500;
 const TICK_MS = 50;
+
+const handleSmoothJump = (e, targetId) => {
+  const target = document.getElementById(targetId);
+  if (!target) return;
+
+  e.preventDefault();
+  window.history.replaceState(null, "", `#${target.id}`);
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+};
 
 const handleContactClick = (e) => {
   const target =
@@ -142,69 +148,11 @@ const About = () => {
     <section
       id="about"
       style={{ backgroundColor: "#E7E4DD", color: "#141413" }}
-      className="relative bg-[#E7E4DD] text-[#141413] overflow-x-clip pt-0 pb-8 md:pb-10"
+      className="relative bg-[#E7E4DD] text-[#141413] overflow-x-clip pt-8 md:pt-12 pb-8 md:pb-10"
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;900&display=swap');
-
-        @keyframes ribbonMarquee {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-50%); }
-        }
-
-        .ribbon-track {
-          display: flex;
-          width: max-content;
-          animation: ribbonMarquee 26s linear infinite;
-        }
-
-        .ribbon-band:hover .ribbon-track {
-          animation-play-state: paused;
-        }
       `}</style>
-
-      {/* ================= FULL-WIDTH MARQUEE GREEN RIBBON BAND ================= */}
-      <div
-        className="ribbon-band relative w-full h-11 md:h-12 mb-6 md:mb-8 z-20 overflow-hidden border-y border-emerald-500/25 shadow-[0_10px_28px_rgba(6,24,18,0.22)] flex items-center"
-        style={{
-          background:
-            "linear-gradient(95deg, #07120E 0%, #09251B 28%, #064E3B 58%, #047857 82%, #081812 100%)",
-        }}
-      >
-        {/* Subtle emerald sheen */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-35 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 55% 120% at 52% 50%, rgba(16, 185, 129, 0.35), transparent 72%)",
-          }}
-        />
-        {/* Crisp top & bottom accent lines */}
-        <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#141413] via-emerald-400/70 to-[#141413]" />
-        <div className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-emerald-950 via-emerald-500/70 to-emerald-950" />
-
-        {/* Scrolling Marquee Content */}
-        <div className="ribbon-track relative z-10 items-center">
-          {[0, 1].map((loopIndex) => (
-            <div
-              key={loopIndex}
-              aria-hidden={loopIndex === 1}
-              className="flex items-center shrink-0"
-            >
-              {ribbonItems.map((item) => (
-                <span
-                  key={`${loopIndex}-${item}`}
-                  className="inline-flex items-center gap-6 px-6 font-['JetBrains_Mono'] text-[10px] md:text-[11px] tracking-[0.26em] uppercase text-emerald-100/85 font-medium whitespace-nowrap"
-                >
-                  <span>{item}</span>
-                  <span className="w-1.5 h-1.5 rotate-45 bg-emerald-400/80" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
 
       {/* ================= WARM GREY + BLACK-EMERALD BACKGROUND SYSTEM ================= */}
 
@@ -242,6 +190,48 @@ const About = () => {
 
       {/* ================= FOREGROUND CONTENT ================= */}
       <div className="max-w-6xl mx-auto px-6 relative z-20">
+        {/* ================= ARCHITECTURAL DOSSIER INDEX BAR (REPLACES MARQUEE) ================= */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-10 md:mb-12"
+        >
+          {/* Dual-tone Emerald + Coral Top Hairline */}
+          <div className="relative h-[1px] w-full bg-[#141413]/14 mb-4">
+            <span className="absolute left-0 top-0 h-[2px] w-20 bg-emerald-800" />
+            <span className="absolute left-20 top-0 h-[2px] w-6 bg-[#FF5A36]" />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2.5 font-['JetBrains_Mono'] text-[10px] md:text-[11px] uppercase tracking-[0.24em] text-[#4A4843]">
+              <span className="w-2 h-2 rounded-full bg-[#FF5A36]" />
+              <span className="font-bold text-[#141413]">SECTION // 01</span>
+              <span className="text-[#6E6B63] hidden sm:inline">
+                · ENGINEER PROFILE
+              </span>
+            </div>
+
+            {/* Quick Section Jump Pills */}
+            <nav
+              aria-label="About section navigation"
+              className="flex flex-wrap items-center gap-1.5"
+            >
+              {DOSSIER_JUMPS.map((jump) => (
+                <a
+                  key={jump.targetId}
+                  href={`#${jump.targetId}`}
+                  onClick={(e) => handleSmoothJump(e, jump.targetId)}
+                  className="px-2.5 py-1 rounded-lg bg-[#DDD8CE]/90 border border-[#141413]/12 hover:border-[#FF5A36]/60 hover:bg-[#FAF8F3] hover:text-[#D94322] font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-wider text-[#3A3834] transition-all"
+                >
+                  {jump.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </motion.div>
+
         {/* ================= TOP INTRO ================= */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-10 lg:gap-16 items-start">
           <motion.div
@@ -270,7 +260,10 @@ const About = () => {
             transition={{ duration: 0.7, delay: 0.15 }}
             className="lg:pt-6 max-w-xs"
           >
-            <div className="w-10 h-[2px] bg-emerald-700 mb-5" />
+            <div className="flex items-center gap-1.5 mb-5">
+              <div className="w-8 h-[2px] bg-emerald-700" />
+              <div className="w-2.5 h-[2px] bg-[#FF5A36]" />
+            </div>
 
             <p className="text-sm text-[#4A4843] leading-[1.85]">
               A full-stack and AI-focused developer building clean interfaces,
@@ -285,7 +278,10 @@ const About = () => {
         </div>
 
         {/* ================= ABOUT ME ================= */}
-        <div className="mt-14 md:mt-16 grid grid-cols-1 md:grid-cols-[0.6fr_1.6fr] gap-10 md:gap-12 items-start">
+        <div
+          id="about-bio"
+          className="scroll-mt-24 mt-14 md:mt-16 grid grid-cols-1 md:grid-cols-[0.6fr_1.6fr] gap-10 md:gap-12 items-start"
+        >
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -337,7 +333,7 @@ const About = () => {
         {/* ================= SKILLS INTRO ================= */}
         <div
           id="skills"
-          className="grid grid-cols-1 md:grid-cols-2 gap-8 items-end mb-10"
+          className="scroll-mt-24 grid grid-cols-1 md:grid-cols-2 gap-8 items-end mb-10"
         >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -388,7 +384,7 @@ const About = () => {
                       key={skill.fileName}
                       type="button"
                       onClick={() => handleSelectSkill(index)}
-                      className={`w-full text-left p-4 md:p-5 rounded-2xl border transition-all duration-300 ${
+                      className={`w-full text-left p-4 md:p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
                         isActive
                           ? "bg-[#E6E2D8] border-emerald-800/45 shadow-xs"
                           : "border-transparent hover:bg-[#E6E2D8]/65 hover:border-[#141413]/12"
@@ -450,7 +446,7 @@ const About = () => {
                   className={`w-1.5 h-1.5 rounded-full ${
                     isAutoPlaying
                       ? "bg-emerald-700 animate-pulse"
-                      : "bg-[#8A857A]"
+                      : "bg-[#FF5A36]"
                   }`}
                 />
                 {isPaused ? "Paused" : isHovered ? "Hover Paused" : "Auto-Play"}
@@ -566,7 +562,7 @@ const About = () => {
         </div>
 
         {/* ================= CERTIFICATIONS ================= */}
-        <div id="certifications" className="mt-12 md:mt-14">
+        <div id="certifications" className="scroll-mt-24 mt-12 md:mt-14">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
               <p className="font-['JetBrains_Mono'] text-[10px] tracking-[0.3em] uppercase text-emerald-800 font-semibold mb-3">
@@ -632,7 +628,7 @@ const About = () => {
           className="mt-9 md:mt-10 mb-1 flex flex-col md:flex-row justify-between gap-6 items-start md:items-end"
         >
           <div>
-            <Sparkles size={20} className="text-emerald-800 mb-3" />
+            <Sparkles size={20} className="text-[#FF5A36] mb-3" />
 
             <h3 className="text-3xl md:text-5xl font-black tracking-tight leading-tight max-w-2xl font-['Space_Grotesk'] text-[#141413]">
               Good ideas deserve{" "}
@@ -643,11 +639,11 @@ const About = () => {
           <a
             href="#contact"
             onClick={handleContactClick}
-            className="group inline-flex items-center gap-4 text-sm font-['JetBrains_Mono'] text-[#262522] hover:text-[#141413] transition"
+            className="group inline-flex items-center gap-4 text-sm font-['JetBrains_Mono'] font-semibold text-[#262522] hover:text-[#D94322] transition"
           >
             <span>Let&apos;s build together</span>
 
-            <span className="w-11 h-11 rounded-full border border-[#141413]/22 bg-[#DDD8CE] flex items-center justify-center group-hover:bg-emerald-800 group-hover:border-emerald-800 group-hover:text-white transition-all duration-300">
+            <span className="w-11 h-11 rounded-full border border-[#141413]/22 bg-[#DDD8CE] flex items-center justify-center group-hover:bg-[#FF5A36] group-hover:border-[#FF5A36] group-hover:text-white transition-all duration-300 shadow-2xs">
               <ArrowUpRight size={18} />
             </span>
           </a>
