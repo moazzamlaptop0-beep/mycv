@@ -36,15 +36,15 @@ const projectHub = [
     type: "Deep Learning (MobileNet / CNN)",
     desc: "An AI-assisted clinical screening and doctor recommendation system using a trained image classification model paired with a modern web interface and backend.",
     tech: ["TensorFlow", "MobileNet", "Python", "React", "PostgreSQL"],
-    bgGradient: "from-emerald-800/[0.08] via-[#FAF8F3]/70 to-transparent",
+    bgGradient: "from-emerald-800/[0.11] via-white/15 to-transparent",
     icon: <Bot className="w-6 h-6 text-emerald-800" />,
     dataVisual: (
-      <div className="flex flex-col gap-1.5 opacity-75 w-16">
-        <div className="w-full h-1 bg-emerald-800/60 rounded-full" />
-        <div className="w-3/4 h-1 bg-[#141413]/25 rounded-full" />
+      <div className="flex flex-col gap-1.5 opacity-80 w-16">
+        <div className="w-full h-1 bg-emerald-800/70 rounded-full" />
+        <div className="w-3/4 h-1 bg-[#141413]/30 rounded-full" />
       </div>
     ),
-    accent: "text-emerald-800",
+    accent: "text-emerald-900",
     github:
       "https://github.com/moazzamlaptop0-beep/complete-FYP-AI-Based-Skin-Disease-Detection-Doctor-Recommendation-.git",
   },
@@ -55,16 +55,16 @@ const projectHub = [
     type: "Backend Automation & Telemetry",
     desc: "Engineered an automated IVR system with a custom backend demo and a real-time React Flow dashboard for visualizing service workflows and backend metrics.",
     tech: ["React Flow", "Node.js", "API", "DevOps"],
-    bgGradient: "from-teal-800/[0.08] via-[#FAF8F3]/70 to-transparent",
-    icon: <Activity className="w-6 h-6 text-teal-800" />,
+    bgGradient: "from-emerald-900/[0.11] via-white/15 to-transparent",
+    icon: <Activity className="w-6 h-6 text-emerald-800" />,
     dataVisual: (
-      <div className="flex gap-1 items-center opacity-75 h-4">
+      <div className="flex gap-1 items-center opacity-80 h-4">
         <div className="w-2 h-2 bg-emerald-800 rounded-full" />
-        <div className="w-7 h-[2px] bg-emerald-800/40" />
-        <div className="w-2 h-2 bg-[#141413]/55 rounded-full" />
+        <div className="w-7 h-[2px] bg-emerald-800/45" />
+        <div className="w-2 h-2 bg-[#FF5A36] rounded-full" />
       </div>
     ),
-    accent: "text-teal-800",
+    accent: "text-emerald-900",
     github: "https://github.com/moazzamlaptop0-beep/IVR-work-flow-frontend-",
   },
   {
@@ -74,20 +74,20 @@ const projectHub = [
     type: "E-Commerce Architecture",
     desc: "A modern fashion storefront built with React and motion transitions, focusing on responsive layout rhythm, interactive UI states, and clean component structure.",
     tech: ["React", "Vite", "Framer Motion", "Tailwind CSS"],
-    bgGradient: "from-emerald-800/[0.07] via-[#FAF8F3]/70 to-transparent",
+    bgGradient: "from-emerald-800/[0.1] via-white/15 to-transparent",
     icon: <ShoppingBag className="w-6 h-6 text-emerald-800" />,
     dataVisual: (
-      <div className="flex gap-1 items-end h-4 opacity-75">
+      <div className="flex gap-1 items-end h-4 opacity-80">
         {[2, 4, 3, 5].map((h, i) => (
           <div
             key={i}
-            className="w-1 bg-emerald-800/55 rounded-full"
+            className="w-1 bg-emerald-800/65 rounded-full"
             style={{ height: `${h * 3}px` }}
           />
         ))}
       </div>
     ),
-    accent: "text-emerald-800",
+    accent: "text-emerald-900",
     github: "https://github.com/moazzamlaptop0-beep/filo-clone-react",
     live: "https://filo-clone-react.vercel.app/",
   },
@@ -98,17 +98,17 @@ const projectHub = [
     type: "ML & Exploratory Analytics",
     desc: "Performed exploratory data analysis, visualization, and machine learning modeling on large-scale Amazon sales data to uncover revenue and rating patterns.",
     tech: ["NumPy", "Pandas", "Scikit-Learn", "XGBoost"],
-    bgGradient: "from-teal-800/[0.08] via-[#FAF8F3]/70 to-transparent",
-    icon: <DatabaseZap className="w-6 h-6 text-teal-800" />,
+    bgGradient: "from-emerald-900/[0.11] via-white/15 to-transparent",
+    icon: <DatabaseZap className="w-6 h-6 text-emerald-800" />,
     dataVisual: (
-      <div className="flex items-center gap-1.5 opacity-75">
+      <div className="flex items-center gap-1.5 opacity-80">
         <div className="w-2.5 h-2.5 rounded-full border border-emerald-800" />
-        <span className="text-[8px] font-['JetBrains_Mono'] text-emerald-900 font-semibold">
+        <span className="text-[8px] font-['JetBrains_Mono'] text-emerald-950 font-bold">
           ANALYTICS
         </span>
       </div>
     ),
-    accent: "text-teal-800",
+    accent: "text-emerald-900",
     github: "https://github.com/moazzamlaptop0-beep/amazon",
   },
   {
@@ -118,16 +118,21 @@ const projectHub = [
     type: "Modern Frontend",
     desc: "A bold, responsive Nike-inspired web storefront crafted with custom typography, visual showcase sections, and smooth frontend interactions.",
     tech: ["React", "Tailwind CSS", "Vite", "JavaScript"],
-    bgGradient: "from-emerald-800/[0.08] via-[#FAF8F3]/70 to-transparent",
+    bgGradient: "from-emerald-800/[0.11] via-white/15 to-transparent",
     icon: <Zap className="w-6 h-6 text-emerald-800" />,
     dataVisual: (
-      <div className="flex items-center gap-1 opacity-75">
+      <div className="flex items-center gap-1 opacity-80">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="w-2 h-2 bg-emerald-800 rounded-full" />
+          <div
+            key={i}
+            className={`w-2 h-2 rounded-full ${
+              i === 3 ? "bg-[#FF5A36]" : "bg-emerald-800"
+            }`}
+          />
         ))}
       </div>
     ),
-    accent: "text-emerald-800",
+    accent: "text-emerald-900",
     github: "https://github.com/moazzamlaptop0-beep/nike-website",
     live: "https://nike-website-tan.vercel.app/",
   },
@@ -138,29 +143,29 @@ const projectHub = [
     type: "LLM & Streamlit",
     desc: "An interactive psychology study and guidance assistant powered by the Gemini API and Streamlit for structured, context-aware conversational responses.",
     tech: ["Python", "Streamlit", "Gemini API", "LLM"],
-    bgGradient: "from-teal-800/[0.08] via-[#FAF8F3]/70 to-transparent",
-    icon: <Brain className="w-6 h-6 text-teal-800" />,
+    bgGradient: "from-emerald-900/[0.11] via-white/15 to-transparent",
+    icon: <Brain className="w-6 h-6 text-emerald-800" />,
     dataVisual: (
-      <div className="flex flex-col gap-1.5 opacity-75 w-14">
-        <div className="w-3/4 h-1 bg-emerald-800/60 rounded-full self-start" />
-        <div className="w-full h-1 bg-[#141413]/25 rounded-full self-end" />
-        <div className="w-5/6 h-1 bg-emerald-800/40 rounded-full self-start" />
+      <div className="flex flex-col gap-1.5 opacity-80 w-14">
+        <div className="w-3/4 h-1 bg-emerald-800/70 rounded-full self-start" />
+        <div className="w-full h-1 bg-[#141413]/30 rounded-full self-end" />
+        <div className="w-5/6 h-1 bg-emerald-800/45 rounded-full self-start" />
       </div>
     ),
-    accent: "text-teal-800",
+    accent: "text-emerald-900",
     github: "https://github.com/moazzamlaptop0-beep/psychology-chatbot",
     live: "https://psychology-chatbot1.streamlit.app/",
   },
 ];
 
 const WindowChrome = ({ tab }) => (
-  <div className="flex items-center justify-between px-4 py-2 border-b border-[#141413]/10 bg-[#ECE9E1]/85 relative z-30">
+  <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/60 bg-white/35 backdrop-blur-sm relative z-30">
     <div className="flex items-center gap-1.5">
-      <span className="w-2.5 h-2.5 rounded-full bg-rose-600/75" />
-      <span className="w-2.5 h-2.5 rounded-full bg-amber-600/75" />
-      <span className="w-2.5 h-2.5 rounded-full bg-emerald-700/80" />
+      <span className="w-2.5 h-2.5 rounded-full bg-rose-600/80" />
+      <span className="w-2.5 h-2.5 rounded-full bg-amber-600/80" />
+      <span className="w-2.5 h-2.5 rounded-full bg-emerald-700/85" />
     </div>
-    <span className="font-['JetBrains_Mono'] text-[10px] text-[#5C5952] font-medium tracking-wider truncate max-w-[68%]">
+    <span className="font-['JetBrains_Mono'] text-[10px] text-[#4A4843] font-semibold tracking-wider truncate max-w-[68%]">
       {tab}
     </span>
     <span className="w-6" />
@@ -205,7 +210,7 @@ const OrbitCard = ({
   // Front & immediate left/right stay crisp and clearly visible; back softly fades
   const opacity = useTransform(angle, (a) => {
     const depth = (Math.cos(a) + 1) / 2;
-    return 0.32 + Math.pow(depth, 0.65) * 0.68;
+    return 0.34 + Math.pow(depth, 0.65) * 0.66;
   });
 
   // Proper front-to-back stacking during rotation
@@ -221,25 +226,41 @@ const OrbitCard = ({
         if (!isFront) onSelect(index);
       }}
       style={{ x, y, scale, opacity, zIndex }}
-      className={`absolute w-[285px] sm:w-[325px] lg:w-[355px] rounded-[1.85rem] border bg-[#F4F2EC] overflow-hidden group transition-colors duration-300 ${
+      className={`absolute w-[285px] sm:w-[325px] lg:w-[355px] rounded-[1.85rem] border backdrop-blur-xl overflow-hidden group transition-colors duration-300 ${
         isFocused || isFront
-          ? "border-emerald-800/65 shadow-[0_26px_55px_rgba(20,20,19,0.18)]"
-          : "border-[#141413]/15 shadow-[0_14px_30px_rgba(20,20,19,0.09)] cursor-pointer hover:border-emerald-800/45"
-      } ${isFocused ? "ring-2 ring-emerald-800/40" : ""}`}
+          ? "bg-[#FAF8F3]/74 border-emerald-800/45 shadow-[0_26px_55px_rgba(6,24,18,0.16),inset_0_1px_0_rgba(255,255,255,0.9)]"
+          : "bg-[#FAF8F3]/52 border-white/75 shadow-[0_14px_32px_rgba(6,24,18,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] cursor-pointer hover:bg-[#FAF8F3]/68 hover:border-emerald-800/40"
+      } ${isFocused ? "ring-2 ring-[#FF5A36]/55" : ""}`}
     >
+      {/* Top Charcoal, Emerald & Coral Accent Strip */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 inset-x-0 h-[2px] pointer-events-none z-40"
+        style={{
+          background:
+            "linear-gradient(90deg, #141413 0%, #064E3B 42%, #047857 72%, #FF5A36 100%)",
+        }}
+      />
+
+      {/* Specular Glass Highlight */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-br from-white/45 via-transparent to-emerald-900/[0.04] pointer-events-none z-0"
+      />
+
       <WindowChrome tab={`~/projects/${slugify(project.title)}`} />
 
       <div
-        className={`relative h-28 overflow-hidden bg-[#ECE9E1]/70 bg-gradient-to-br ${project.bgGradient}`}
+        className={`relative h-28 overflow-hidden border-b border-white/55 bg-white/20 bg-gradient-to-br ${project.bgGradient}`}
       >
         <div className="absolute inset-x-4 top-3.5 flex justify-between items-start z-20">
-          <div className="p-2.5 bg-[#FAF8F3]/95 backdrop-blur-xl rounded-2xl border border-[#141413]/12 shadow-sm">
+          <div className="p-2.5 bg-white/75 backdrop-blur-md rounded-2xl border border-white/90 shadow-2xs group-hover:scale-105 transition-transform">
             {project.icon}
           </div>
 
           <div className="flex flex-col items-end gap-1.5">
-            <span className="flex items-center gap-1.5 text-[9px] font-['JetBrains_Mono'] font-semibold text-[#262522] bg-[#FAF8F3]/95 px-2.5 py-1 rounded-full border border-[#141413]/12 tracking-widest uppercase">
-              <GitBranch className="w-3 h-3 text-emerald-800" />
+            <span className="flex items-center gap-1.5 text-[9px] font-['JetBrains_Mono'] font-bold text-emerald-950 bg-white/75 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/90 tracking-widest uppercase shadow-2xs">
+              <GitBranch className="w-3 h-3 text-[#FF5A36]" />
               {slugify(project.status)}
             </span>
             {project.dataVisual}
@@ -250,29 +271,29 @@ const OrbitCard = ({
       <div className="p-5 pt-3.5 relative z-30 flex flex-col justify-between">
         <div>
           <div className="mb-2">
-            <h3 className="text-lg sm:text-xl font-black text-[#141413] mb-0.5 tracking-tight group-hover:text-emerald-800 transition-colors duration-300 font-['Space_Grotesk']">
+            <h3 className="text-lg sm:text-xl font-black text-[#141413] mb-0.5 tracking-tight group-hover:text-emerald-900 transition-colors duration-300 font-['Space_Grotesk']">
               {project.title}
             </h3>
             <div className="flex items-center gap-2 text-[10px] font-['JetBrains_Mono']">
               <span
-                className={`font-semibold uppercase tracking-widest ${project.accent}`}
+                className={`font-bold uppercase tracking-widest ${project.accent}`}
               >
                 {project.type}
               </span>
             </div>
           </div>
 
-          <p className="text-[#4A4843] text-xs leading-relaxed mb-3 line-clamp-3">
+          <p className="text-[#3F3D39] text-xs font-medium leading-relaxed mb-3 line-clamp-3">
             {project.desc}
           </p>
         </div>
 
         <div>
-          <div className="flex flex-wrap gap-1.5 mb-3 pt-2.5 border-t border-[#141413]/10">
+          <div className="flex flex-wrap gap-1.5 mb-3 pt-2.5 border-t border-white/60">
             {project.tech.map((t, i) => (
               <span
                 key={i}
-                className="px-2.5 py-0.5 bg-[#FAF8F3] border border-[#141413]/12 rounded-full text-[9px] font-['JetBrains_Mono'] font-medium text-[#262522]"
+                className="px-2.5 py-0.5 bg-white/65 backdrop-blur-sm border border-white/85 rounded-full text-[9px] font-['JetBrains_Mono'] font-semibold text-[#141413]"
               >
                 {t}
               </span>
@@ -288,12 +309,10 @@ const OrbitCard = ({
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 py-2.5 px-3 bg-[#FAF8F3] border border-[#141413]/15 rounded-xl text-[#141413] text-[10px] font-['JetBrains_Mono'] font-semibold uppercase tracking-widest hover:bg-[#141413] hover:text-white transition-all flex items-center justify-center gap-1.5"
+              className="flex-1 py-2.5 px-3 bg-white/65 backdrop-blur-sm border border-white/85 rounded-xl text-[#141413] text-[10px] font-['JetBrains_Mono'] font-bold uppercase tracking-widest hover:bg-[#141413] hover:text-[#FAF8F3] hover:border-[#141413] transition-all flex items-center justify-center gap-1.5 shadow-2xs"
             >
-              <span className="text-emerald-800 group-hover:text-emerald-300">
-                $
-              </span>{" "}
-              git clone <ExternalLink size={11} />
+              <span className="text-[#FF5A36]">$</span> git clone{" "}
+              <ExternalLink size={11} />
             </a>
 
             {project.live && (
@@ -301,9 +320,14 @@ const OrbitCard = ({
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-2.5 px-3 bg-emerald-800/12 border border-emerald-800/35 rounded-xl text-emerald-900 text-[10px] font-['JetBrains_Mono'] font-semibold uppercase tracking-widest hover:bg-emerald-800 hover:text-white transition-all flex items-center justify-center gap-1.5"
+                style={{
+                  background:
+                    "linear-gradient(130deg, #141413 15%, #064E3B 62%, #047857 100%)",
+                }}
+                className="flex-1 py-2.5 px-3 border border-emerald-500/35 rounded-xl text-[#FAF8F3] text-[10px] font-['JetBrains_Mono'] font-bold uppercase tracking-widest hover:brightness-110 transition-all flex items-center justify-center gap-1.5 shadow-[0_6px_16px_rgba(6,78,59,0.22)]"
               >
-                <span>open live</span> <ArrowRight size={11} />
+                <span>open live</span>{" "}
+                <ArrowRight size={11} className="text-[#FF5A36]" />
               </a>
             )}
           </div>
@@ -445,31 +469,47 @@ const Projects = () => {
     <section
       id="projects"
       style={{ backgroundColor: "#E7E4DD", color: "#141413" }}
-      className="pt-0 pb-12 px-4 sm:px-6 max-w-7xl mx-auto relative z-10 bg-[#E7E4DD] text-[#141413] overflow-hidden"
+      className="w-full pt-4 pb-14 px-4 sm:px-6 relative z-10 bg-[#E7E4DD] text-[#141413] overflow-hidden"
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;900&display=swap');
       `}</style>
 
-      {/* Ambient Warm Stone & Emerald Glow */}
+      {/* Ambient Charcoal & Emerald Glow */}
       <div
         aria-hidden="true"
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[360px] rounded-full bg-emerald-700/[0.06] blur-[150px] pointer-events-none -z-10"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[360px] rounded-full bg-emerald-700/[0.09] blur-[150px] pointer-events-none -z-10"
       />
 
-      <div>
-        {/* Header */}
-        <div className="mb-4 max-w-6xl mx-auto p-5 md:p-6 border border-[#141413]/12 rounded-[2.25rem] bg-[#F4F2EC]/95 relative overflow-hidden shadow-[0_12px_34px_rgba(20,20,19,0.05)]">
+      <div className="max-w-7xl mx-auto">
+        {/* Frosted Glass Header */}
+        <div className="mb-4 max-w-6xl mx-auto p-5 md:p-7 border border-white/70 rounded-[2.25rem] bg-[#FAF8F3]/45 backdrop-blur-md relative overflow-hidden shadow-[0_18px_46px_rgba(6,24,18,0.08),inset_0_1px_0_rgba(255,255,255,0.85)]">
+          {/* Top Charcoal, Emerald & Coral Accent Strip */}
+          <div
+            aria-hidden="true"
+            className="absolute top-0 inset-x-0 h-[2px] pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(90deg, #141413 0%, #064E3B 42%, #047857 72%, #FF5A36 100%)",
+            }}
+          />
+
+          {/* Specular Glass Highlight */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-emerald-900/[0.04] pointer-events-none z-0"
+          />
+
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5 relative z-10">
-            <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-2 text-emerald-800 font-['JetBrains_Mono'] text-[10px] font-semibold tracking-[0.32em] uppercase bg-emerald-800/10 border border-emerald-800/25 px-3.5 py-1 rounded-full">
-                <Terminal className="w-3.5 h-3.5" />
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 text-emerald-950 font-['JetBrains_Mono'] text-[10px] font-bold tracking-[0.28em] uppercase bg-white/65 backdrop-blur-sm border border-white/80 px-3.5 py-1.5 rounded-full shadow-2xs">
+                <Terminal className="w-3.5 h-3.5 text-[#FF5A36]" />
                 <span>Project Repository // 2026_V1</span>
               </div>
 
               <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#141413] tracking-tight leading-none font-['Space_Grotesk']">
                 Intelligence{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 to-teal-700 italic font-serif pr-1">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#141413] via-emerald-900 to-emerald-700 italic font-serif pr-1">
                   Hub.
                 </span>
               </h2>
@@ -479,15 +519,12 @@ const Projects = () => {
               href="https://github.com/moazzamlaptop0-beep"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-3 px-5 py-3.5 rounded-2xl border border-[#141413]/15 bg-[#FAF8F3] text-[#141413] font-['JetBrains_Mono'] font-semibold hover:bg-emerald-800 hover:text-white hover:border-emerald-800 transition-colors duration-300 shadow-xs"
+              className="group flex items-center gap-3 px-5 py-3.5 rounded-2xl border border-white/80 bg-white/60 hover:bg-white/90 hover:border-[#FF5A36]/55 backdrop-blur-sm text-[#141413] hover:text-emerald-950 font-['JetBrains_Mono'] font-bold transition-all duration-300 shadow-2xs"
             >
               <span className="text-xs uppercase tracking-widest">
-                <span className="text-emerald-800 group-hover:text-emerald-200">
-                  $
-                </span>{" "}
-                git clone --all
+                <span className="text-[#FF5A36]">$</span> git clone --all
               </span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-[#FF5A36] group-hover:translate-x-1 transition-transform" />
             </a>
           </div>
         </div>
@@ -501,13 +538,13 @@ const Projects = () => {
           onPointerUp={handlePointerUp}
           className="relative w-full h-[540px] sm:h-[570px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing"
         >
-          {/* Subtle Circular Orbit Track Guide */}
+          {/* Subtle Glass Circular Orbit Track Guide */}
           <div
             aria-hidden="true"
-            className="absolute top-[52%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[88%] max-w-[980px] h-[230px] rounded-full border border-dashed border-emerald-800/20 bg-gradient-to-b from-emerald-800/[0.03] to-transparent pointer-events-none"
+            className="absolute top-[52%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[88%] max-w-[980px] h-[230px] rounded-full border border-dashed border-emerald-900/25 bg-gradient-to-b from-white/25 via-emerald-800/[0.04] to-transparent pointer-events-none"
           />
 
-          {/* Orbiting Straight Project Cards */}
+          {/* Orbiting Frosted Glass Project Cards */}
           {projectHub.map((project, index) => (
             <OrbitCard
               key={project.id || index}
@@ -523,13 +560,13 @@ const Projects = () => {
           ))}
         </div>
 
-        {/* Clean Bottom Orbit Controls */}
+        {/* Frosted Glass Bottom Orbit Controls */}
         <div className="mt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <button
             type="button"
             onClick={rotatePrev}
             aria-label="Rotate Left to Right"
-            className="p-2.5 rounded-full bg-[#FAF8F3] border border-[#141413]/15 text-[#141413] shadow-xs hover:bg-emerald-800 hover:text-white hover:border-emerald-800 transition-all cursor-pointer"
+            className="p-2.5 rounded-full bg-[#FAF8F3]/60 backdrop-blur-md border border-white/80 text-[#141413] shadow-2xs hover:bg-white/90 hover:border-[#FF5A36]/55 hover:text-[#FF5A36] transition-all cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -537,11 +574,11 @@ const Projects = () => {
           <button
             type="button"
             onClick={() => setIsAutoPlay((prev) => !prev)}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FAF8F3] border border-[#141413]/15 text-[10px] font-['JetBrains_Mono'] font-semibold uppercase tracking-widest text-[#141413] hover:border-emerald-800 hover:text-emerald-800 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF8F3]/60 backdrop-blur-md border border-white/80 text-[10px] font-['JetBrains_Mono'] font-bold uppercase tracking-widest text-[#141413] hover:bg-white/90 hover:border-[#FF5A36]/55 hover:text-emerald-950 transition-all cursor-pointer shadow-2xs"
           >
             {isAutoPlay ? (
               <>
-                <Pause className="w-3 h-3 text-emerald-800" />
+                <Pause className="w-3 h-3 text-[#FF5A36]" />
                 <span>Pause Orbit</span>
               </>
             ) : (
@@ -552,7 +589,7 @@ const Projects = () => {
             )}
           </button>
 
-          <div className="flex items-center gap-2 px-2">
+          <div className="flex items-center gap-2 px-3 py-2 rounded-full bg-[#FAF8F3]/45 backdrop-blur-md border border-white/70">
             {projectHub.map((p, idx) => (
               <button
                 key={p.id}
@@ -561,8 +598,8 @@ const Projects = () => {
                 aria-label={`Show ${p.title}`}
                 className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                   idx === activeIndex
-                    ? "w-8 bg-emerald-800"
-                    : "w-2.5 bg-[#141413]/20 hover:bg-emerald-800/50"
+                    ? "w-8 bg-[#FF5A36]"
+                    : "w-2.5 bg-[#141413]/20 hover:bg-emerald-800/55"
                 }`}
               />
             ))}
@@ -572,12 +609,12 @@ const Projects = () => {
             type="button"
             onClick={rotateNext}
             aria-label="Rotate Right to Left"
-            className="p-2.5 rounded-full bg-[#FAF8F3] border border-[#141413]/15 text-[#141413] shadow-xs hover:bg-emerald-800 hover:text-white hover:border-emerald-800 transition-all cursor-pointer"
+            className="p-2.5 rounded-full bg-[#FAF8F3]/60 backdrop-blur-md border border-white/80 text-[#141413] shadow-2xs hover:bg-white/90 hover:border-[#FF5A36]/55 hover:text-[#FF5A36] transition-all cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
 
-          <span className="text-[11px] font-['JetBrains_Mono'] font-semibold text-[#5C5952] ml-1">
+          <span className="px-3 py-1.5 rounded-full bg-[#FAF8F3]/50 backdrop-blur-md border border-white/75 text-[11px] font-['JetBrains_Mono'] font-bold text-emerald-950 ml-1">
             {String(activeIndex + 1).padStart(2, "0")} /{" "}
             {String(total).padStart(2, "0")}
           </span>

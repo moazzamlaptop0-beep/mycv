@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import {
   motion,
+  AnimatePresence,
   useMotionValue,
   useSpring,
   useTransform,
@@ -52,30 +53,32 @@ const LATEST_SKILLS = [
   { name: "HTML", icon: FileCode2, color: "text-orange-700", group: "ui" },
   { name: "CSS", icon: Palette, color: "text-sky-700", group: "ui" },
   { name: "JavaScript", icon: Braces, color: "text-amber-700", group: "ui" },
-  { name: "TypeScript", icon: FileType2, color: "text-blue-700", group: "ui" },
-  { name: "React", icon: Atom, color: "text-cyan-700", group: "ui" },
-  { name: "Tailwind", icon: Wind, color: "text-teal-700", group: "ui" },
+  { name: "TypeScript", icon: FileType2, color: "text-blue-700", group: "ui", featured: true },
+  { name: "React", icon: Atom, color: "text-cyan-700", group: "ui", featured: true },
+  { name: "Tailwind", icon: Wind, color: "text-teal-700", group: "ui", featured: true },
   { name: "DaisyUI", icon: Component, color: "text-emerald-700", group: "ui" },
   { name: "MUI", icon: LayoutGrid, color: "text-indigo-700", group: "ui" },
   { name: "React Router", icon: Compass, color: "text-rose-700", group: "ui" },
   { name: "TanStack", icon: Database, color: "text-amber-800", group: "ui" },
-  { name: "Framer Motion", icon: Sparkles, color: "text-purple-700", group: "3d" },
-  { name: "Three.js / R3F", icon: Box, color: "text-zinc-800", group: "3d" },
+  { name: "Framer Motion", icon: Sparkles, color: "text-purple-700", group: "3d", featured: true },
+  { name: "Three.js / R3F", icon: Box, color: "text-zinc-800", group: "3d", featured: true },
   { name: "Spline", icon: Shapes, color: "text-pink-700", group: "3d" },
   { name: "React Flow", icon: Workflow, color: "text-emerald-800", group: "3d" },
   { name: "Leaflet", icon: MapPin, color: "text-green-700", group: "3d" },
-  { name: "Python", icon: Terminal, color: "text-yellow-800", group: "ai" },
-  { name: "FastAPI", icon: Zap, color: "text-teal-800", group: "ai" },
-  { name: "Gemini API", icon: Bot, color: "text-violet-700", group: "ai" },
+  { name: "Python", icon: Terminal, color: "text-yellow-800", group: "ai", featured: true },
+  { name: "FastAPI", icon: Zap, color: "text-teal-800", group: "ai", featured: true },
+  { name: "Gemini API", icon: Bot, color: "text-violet-700", group: "ai", featured: true },
   { name: ".NET / SignalR", icon: Server, color: "text-indigo-800", group: "ai" },
 ];
 
 const SKILL_FILTERS = [
-  { id: "all", label: "All" },
-  { id: "ui", label: "UI" },
-  { id: "3d", label: "3D" },
-  { id: "ai", label: "AI/BE" },
+  { id: "all", label: "All", meta: "Core Stack Highlights" },
+  { id: "ui", label: "UI", meta: "Frontend & Design Systems" },
+  { id: "3d", label: "3D", meta: "Motion, WebGL & Maps" },
+  { id: "ai", label: "AI/BE", meta: "Python, LLMs & Realtime" },
 ];
+
+const STACK_AUTOPLAY_MS = 3200;
 
 const CONNECT_LINKS = [
   {
@@ -203,10 +206,28 @@ const Hero = () => {
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef(null);
   const [activeSkillTab, setActiveSkillTab] = useState("all");
+  const [isStackHovered, setIsStackHovered] = useState(false);
+
+  const activeFilterObj =
+    SKILL_FILTERS.find((t) => t.id === activeSkillTab) || SKILL_FILTERS[0];
+
+  useEffect(() => {
+    if (reduceMotion || isStackHovered) return;
+
+    const timer = setTimeout(() => {
+      setActiveSkillTab((prev) => {
+        const currentIndex = SKILL_FILTERS.findIndex((t) => t.id === prev);
+        const nextIndex = (currentIndex + 1) % SKILL_FILTERS.length;
+        return SKILL_FILTERS[nextIndex].id;
+      });
+    }, STACK_AUTOPLAY_MS);
+
+    return () => clearTimeout(timer);
+  }, [reduceMotion, isStackHovered, activeSkillTab]);
 
   const filteredSkills =
     activeSkillTab === "all"
-      ? LATEST_SKILLS
+      ? LATEST_SKILLS.filter((s) => s.featured)
       : LATEST_SKILLS.filter((s) => s.group === activeSkillTab);
 
   const mouseX = useMotionValue(600);
@@ -222,10 +243,9 @@ const Hero = () => {
   const spotlightBg = useTransform(
     [springX, springY],
     ([x, y]) =>
-      `radial-gradient(560px circle at ${x}px ${y}px, rgba(4,120,87,0.14), rgba(20,20,19,0.03) 48%, transparent 74%)`
+      `radial-gradient(560px circle at ${x}px ${y}px, rgba(4,120,87,0.16), rgba(20,20,19,0.03) 48%, transparent 74%)`
   );
 
-  // Subtle 3D tilt for main hero card + subtle portrait depth shift
   const cardNormX = useMotionValue(0);
   const cardNormY = useMotionValue(0);
   const cardTiltX = useSpring(
@@ -292,12 +312,51 @@ const Hero = () => {
     }),
   };
 
+  const stackContainerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: reduceMotion ? 0 : 0.025,
+        delayChildren: reduceMotion ? 0 : 0.03,
+      },
+    },
+    exit: {
+      opacity: 0,
+      transition: { duration: 0.14, ease: "easeIn" },
+    },
+  };
+
+  const stackBadgeVariants = {
+    hidden: reduceMotion
+      ? { opacity: 0 }
+      : { opacity: 0, scale: 0.84, y: 8 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: {
+        type: "spring",
+        stiffness: 380,
+        damping: 24,
+      },
+    },
+    exit: reduceMotion
+      ? { opacity: 0 }
+      : {
+          opacity: 0,
+          scale: 0.88,
+          y: -4,
+          transition: { duration: 0.12 },
+        },
+  };
+
   return (
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       style={{ backgroundColor: "#E7E4DD", color: "#141413" }}
-      className="w-full max-w-full min-h-screen flex flex-col justify-between relative px-4 sm:px-8 lg:px-10 pt-20 md:pt-24 pb-0 overflow-x-clip bg-[#E7E4DD] text-[#141413]"
+      className="w-full max-w-full min-h-screen flex flex-col justify-between relative px-4 sm:px-8 lg:px-10 pt-16 md:pt-20 pb-0 overflow-x-clip bg-[#E7E4DD] text-[#141413]"
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;900&display=swap');
@@ -310,20 +369,28 @@ const Hero = () => {
         .hero-border-beam {
           animation: heroBeamSweep 5.5s ease-in-out infinite;
         }
+
+        .stack-scroll {
+          scrollbar-width: none;
+        }
+
+        .stack-scroll::-webkit-scrollbar {
+          display: none;
+        }
       `}</style>
 
       {/* 3D Background */}
-      <div className="absolute inset-0 z-0 opacity-20 mix-blend-multiply pointer-events-none">
+      <div className="absolute inset-0 z-0 opacity-75 pointer-events-none">
         <Scene3D />
       </div>
 
-      {/* Black-Green & Warm Grey Ambient Ribbons */}
+      {/* Ambient Ribbons */}
       <motion.div
         aria-hidden="true"
         className="absolute -top-20 -left-16 w-[740px] h-[380px] rounded-full z-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 35% 35%, rgba(4, 120, 87, 0.16), rgba(6, 78, 59, 0.1) 52%, transparent 76%)",
+            "radial-gradient(ellipse 60% 50% at 35% 35%, rgba(4, 120, 87, 0.2), rgba(6, 78, 59, 0.12) 52%, transparent 76%)",
           filter: "blur(46px)",
         }}
         animate={
@@ -339,7 +406,7 @@ const Hero = () => {
         className="absolute bottom-8 -right-12 w-[700px] h-[360px] rounded-full z-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 58% 50% at 60% 55%, rgba(4, 120, 87, 0.15), rgba(20, 20, 19, 0.08) 54%, transparent 76%)",
+            "radial-gradient(ellipse 58% 50% at 60% 55%, rgba(4, 120, 87, 0.18), rgba(20, 20, 19, 0.1) 54%, transparent 76%)",
           filter: "blur(52px)",
         }}
         animate={
@@ -350,7 +417,7 @@ const Hero = () => {
         transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* Topographic Charcoal & Emerald Contours */}
+      {/* Topographic Contours */}
       <motion.div
         aria-hidden="true"
         style={
@@ -365,14 +432,14 @@ const Hero = () => {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           shapeRendering="geometricPrecision"
-          className="w-full h-full opacity-70"
+          className="w-full h-full opacity-80"
           preserveAspectRatio="xMidYMid slice"
         >
           <defs>
             <linearGradient id="contourGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="rgba(20,20,19,0.09)" />
-              <stop offset="48%" stopColor="rgba(4,120,87,0.28)" />
-              <stop offset="100%" stopColor="rgba(20,20,19,0.09)" />
+              <stop offset="0%" stopColor="rgba(20,20,19,0.12)" />
+              <stop offset="48%" stopColor="rgba(4,120,87,0.34)" />
+              <stop offset="100%" stopColor="rgba(20,20,19,0.12)" />
             </linearGradient>
           </defs>
 
@@ -381,14 +448,14 @@ const Hero = () => {
               key={index}
               d={d}
               stroke="url(#contourGrad)"
-              strokeWidth={index % 2 === 0 ? "1.35" : "1"}
-              initial={reduceMotion ? false : { pathLength: 0.85, opacity: 0.6 }}
+              strokeWidth={index % 2 === 0 ? "1.4" : "1.05"}
+              initial={reduceMotion ? false : { pathLength: 0.85, opacity: 0.65 }}
               animate={
                 reduceMotion
                   ? undefined
                   : {
                       y: [0, index % 2 === 0 ? -12 : 12, 0],
-                      opacity: [0.5, 0.82, 0.5],
+                      opacity: [0.55, 0.88, 0.55],
                     }
               }
               transition={{
@@ -402,7 +469,7 @@ const Hero = () => {
         </svg>
       </motion.div>
 
-      {/* Subtle Emerald Spotlight Sheen */}
+      {/* Spotlight Sheen */}
       {!reduceMotion && (
         <motion.div
           aria-hidden="true"
@@ -418,38 +485,40 @@ const Hero = () => {
             ? undefined
             : { scale: heroScrollScale, opacity: heroScrollOpacity }
         }
-        className="relative z-20 flex-1 w-full max-w-[1440px] 2xl:max-w-[1560px] mx-auto flex flex-col justify-center py-4 lg:py-6"
+        className="relative z-20 flex-1 w-full max-w-[1440px] 2xl:max-w-[1560px] mx-auto flex flex-col justify-center py-2 lg:py-3"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 xl:gap-7 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 xl:gap-6 items-stretch">
           {/* LEFT RAIL */}
-          <aside className="lg:col-span-4 xl:col-span-3 flex flex-col justify-between gap-4 min-w-0">
+          <aside className="lg:col-span-4 xl:col-span-3 flex flex-col justify-between gap-3 min-w-0">
             {/* DEV STATS */}
             <motion.div
               custom={0}
               initial={reduceMotion ? false : "hidden"}
               animate="visible"
               variants={leftCardVariants}
-              className="relative overflow-hidden rounded-2xl bg-[#FAF8F3]/95 border border-emerald-900/20 p-4 xl:p-5 backdrop-blur-xl shadow-[0_8px_28px_rgba(6,24,18,0.06)] hover:border-emerald-800/45 transition-colors"
+              className="relative overflow-hidden rounded-2xl bg-[#FAF8F3]/38 backdrop-blur-md border border-white/65 p-3.5 xl:p-4 shadow-[0_8px_32px_rgba(6,24,18,0.08),inset_0_1px_0_rgba(255,255,255,0.75)] hover:bg-[#FAF8F3]/50 hover:border-emerald-800/40 transition-all"
             >
-              <div className="flex items-center justify-between mb-2.5">
-                <div className="h-[2px] w-12 rounded-full bg-gradient-to-r from-[#141413] to-emerald-700" />
-                <span className="inline-flex items-center gap-1.5 text-[9px] font-['JetBrains_Mono'] font-semibold text-emerald-800 bg-emerald-800/10 px-2 py-0.5 rounded-full">
+              <div className="flex items-center justify-between mb-2">
+                <div className="h-[2px] w-10 rounded-full bg-gradient-to-r from-[#141413] to-emerald-700" />
+                <span className="inline-flex items-center gap-1.5 text-[9px] font-['JetBrains_Mono'] font-semibold text-emerald-900 bg-white/55 backdrop-blur-sm border border-white/70 px-2 py-0.5 rounded-full">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
                   ONLINE
                 </span>
               </div>
 
-              <p className="font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-800 mb-2.5">
+              <p className="font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-900 mb-2">
                 DEV STATS
               </p>
 
-              <div className="space-y-1.5 font-['JetBrains_Mono'] text-[11px] xl:text-xs text-[#141413]">
+              <div className="space-y-1 font-['JetBrains_Mono'] text-[11px] text-[#141413]">
                 {DEV_STATS.map((stat) => (
                   <div
                     key={stat.label}
                     className="flex items-center justify-between gap-2"
                   >
-                    <span className="text-[#5C5952]">{stat.label}:</span>
+                    <span className="text-[#4A4843] font-medium">
+                      {stat.label}:
+                    </span>
                     <span className="text-emerald-950 font-semibold text-right">
                       {stat.value}
                     </span>
@@ -458,62 +527,150 @@ const Hero = () => {
               </div>
             </motion.div>
 
-            {/* SKILLS — FILTERABLE STATIC ARCHITECTURE MATRIX (NO MARQUEE) */}
+            {/* SKILLS — COMPACT AUTO-PLAYING ARCHITECTURE MATRIX */}
             <motion.div
               custom={1}
               initial={reduceMotion ? false : "hidden"}
               animate="visible"
               variants={leftCardVariants}
-              className="rounded-2xl bg-[#FAF8F3]/95 border border-emerald-900/20 p-4 xl:p-5 backdrop-blur-xl shadow-[0_8px_28px_rgba(6,24,18,0.06)] hover:border-emerald-800/45 transition-colors flex flex-col justify-between"
+              onMouseEnter={() => setIsStackHovered(true)}
+              onMouseLeave={() => setIsStackHovered(false)}
+              onFocus={() => setIsStackHovered(true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  setIsStackHovered(false);
+                }
+              }}
+              className="relative overflow-hidden rounded-2xl bg-[#FAF8F3]/38 backdrop-blur-md border border-white/65 p-3.5 xl:p-4 shadow-[0_8px_32px_rgba(6,24,18,0.08),inset_0_1px_0_rgba(255,255,255,0.75)] hover:bg-[#FAF8F3]/50 hover:border-emerald-800/40 transition-all flex flex-col"
             >
-              <div className="flex items-center justify-between gap-2 mb-3">
+              {/* Top Auto-Play Progress Bar */}
+              {!reduceMotion && (
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 inset-x-0 h-[2px] bg-white/30 overflow-hidden"
+                >
+                  <motion.div
+                    key={`${activeSkillTab}-${isStackHovered ? "paused" : "play"}`}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: isStackHovered ? 0 : 1 }}
+                    transition={{
+                      duration: isStackHovered ? 0.2 : STACK_AUTOPLAY_MS / 1000,
+                      ease: "linear",
+                    }}
+                    style={{ transformOrigin: "0% 50%" }}
+                    className="h-full w-full bg-gradient-to-r from-emerald-700 via-[#FF5A36] to-emerald-700"
+                  />
+                </div>
+              )}
+
+              {/* Header Row */}
+              <div className="flex items-center justify-between gap-2 mb-2">
                 <div>
-                  <div className="h-[2px] w-12 rounded-full bg-gradient-to-r from-[#141413] to-emerald-700 mb-2" />
-                  <p className="font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-800">
-                    STACK // {filteredSkills.length}
+                  <div className="h-[2px] w-9 rounded-full bg-gradient-to-r from-[#141413] to-emerald-700 mb-1.5" />
+                  <p className="font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-900 whitespace-nowrap">
+                    STACK // {String(filteredSkills.length).padStart(2, "0")}
                   </p>
                 </div>
 
-                {/* Compact Category Switcher */}
-                <div className="inline-flex items-center p-0.5 rounded-lg bg-[#ECE9E1] border border-[#141413]/10">
-                  {SKILL_FILTERS.map((tab) => {
-                    const isTabActive = activeSkillTab === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setActiveSkillTab(tab.id)}
-                        className={`px-2 py-0.5 rounded-md font-['JetBrains_Mono'] text-[9px] font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                          isTabActive
-                            ? "bg-[#141413] text-[#FAF8F3] shadow-2xs"
-                            : "text-[#5C5952] hover:text-[#141413]"
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    );
-                  })}
-                </div>
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/55 backdrop-blur-sm border border-white/70 font-['JetBrains_Mono'] text-[8.5px] font-semibold uppercase tracking-wider text-[#4A4843]">
+                  <span className="relative flex h-1.5 w-1.5">
+                    {!isStackHovered && !reduceMotion && (
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF5A36] opacity-75" />
+                    )}
+                    <span
+                      className={`relative inline-flex rounded-full h-1.5 w-1.5 ${
+                        isStackHovered ? "bg-amber-500" : "bg-[#FF5A36]"
+                      }`}
+                    />
+                  </span>
+                  <span>{isStackHovered ? "Paused" : "Auto"}</span>
+                </span>
               </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                {filteredSkills.map((skill) => {
-                  const SkillIcon = skill.icon;
+              {/* Compact 4-Col Segmented Switcher */}
+              <div
+                role="tablist"
+                aria-label="Filter tech stack"
+                className="grid grid-cols-4 gap-0.5 p-0.5 mb-2 rounded-lg bg-white/45 backdrop-blur-sm border border-white/65"
+              >
+                {SKILL_FILTERS.map((tab) => {
+                  const isTabActive = activeSkillTab === tab.id;
                   return (
-                    <span
-                      key={skill.name}
-                      className="group inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-white border border-emerald-900/15 shadow-[0_1px_4px_rgba(20,20,19,0.03)] font-['JetBrains_Mono'] text-[10px] font-semibold text-[#141413] hover:border-[#FF5A36]/60 hover:bg-[#FFF6F3] hover:-translate-y-0.5 transition-all"
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isTabActive}
+                      onClick={() => setActiveSkillTab(tab.id)}
+                      className={`relative py-0.5 rounded-md font-['JetBrains_Mono'] text-[8.5px] font-semibold uppercase tracking-wider text-center whitespace-nowrap transition-colors cursor-pointer ${
+                        isTabActive
+                          ? "text-[#FAF8F3]"
+                          : "text-[#4A4843] hover:text-[#141413]"
+                      }`}
                     >
-                      <span className="w-3.5 h-3.5 rounded bg-[#F4F3EF] group-hover:bg-[#FF5A36]/15 border border-[#141413]/10 flex items-center justify-center shrink-0 transition-colors">
-                        <SkillIcon
-                          className={`w-2.5 h-2.5 ${skill.color}`}
-                          strokeWidth={2.2}
+                      {isTabActive && (
+                        <motion.span
+                          layoutId="activeSkillTabPill"
+                          transition={{
+                            type: "spring",
+                            stiffness: 420,
+                            damping: 30,
+                          }}
+                          className="absolute inset-0 rounded-md bg-[#141413] shadow-2xs"
                         />
-                      </span>
-                      <span>{skill.name}</span>
-                    </span>
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
+                    </button>
                   );
                 })}
+              </div>
+
+              {/* Compact Fixed-Height Pills Viewport */}
+              <div className="h-[96px] xl:h-[100px] overflow-y-auto stack-scroll">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeSkillTab}
+                    variants={stackContainerVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                    className="flex flex-wrap content-start gap-1 w-full"
+                  >
+                    {filteredSkills.map((skill) => {
+                      const SkillIcon = skill.icon;
+                      return (
+                        <motion.span
+                          key={skill.name}
+                          variants={stackBadgeVariants}
+                          whileHover={
+                            reduceMotion
+                              ? undefined
+                              : { y: -1.5, scale: 1.03 }
+                          }
+                          className="group inline-flex items-center gap-1 px-1.5 py-[2px] rounded-md bg-white/65 backdrop-blur-sm border border-white/80 shadow-[0_1px_3px_rgba(20,20,19,0.04)] font-['JetBrains_Mono'] text-[9.5px] font-semibold text-[#141413] hover:border-[#FF5A36]/65 hover:bg-white/95 transition-colors cursor-default"
+                        >
+                          <span className="w-3 h-3 rounded bg-white/80 group-hover:bg-[#FF5A36]/15 border border-[#141413]/10 flex items-center justify-center shrink-0 transition-colors">
+                            <SkillIcon
+                              className={`w-2 h-2 ${skill.color} group-hover:scale-110 transition-transform`}
+                              strokeWidth={2.2}
+                            />
+                          </span>
+                          <span className="whitespace-nowrap">{skill.name}</span>
+                        </motion.span>
+                      );
+                    })}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Bottom Category Footer */}
+              <div className="mt-1.5 pt-1.5 border-t border-white/55 flex items-center justify-between gap-2 font-['JetBrains_Mono'] text-[8.5px] text-[#4A4843]">
+                <span className="truncate font-medium">
+                  {activeFilterObj.meta}
+                </span>
+                <span className="shrink-0 font-semibold text-emerald-900">
+                  {filteredSkills.length}/{LATEST_SKILLS.length}
+                </span>
               </div>
             </motion.div>
 
@@ -523,14 +680,14 @@ const Hero = () => {
               initial={reduceMotion ? false : "hidden"}
               animate="visible"
               variants={leftCardVariants}
-              className="rounded-2xl bg-[#FAF8F3]/95 border border-emerald-900/20 p-4 xl:p-5 backdrop-blur-xl shadow-[0_8px_28px_rgba(6,24,18,0.06)] hover:border-emerald-800/45 transition-colors"
+              className="rounded-2xl bg-[#FAF8F3]/38 backdrop-blur-md border border-white/65 p-3.5 xl:p-4 shadow-[0_8px_32px_rgba(6,24,18,0.08),inset_0_1px_0_rgba(255,255,255,0.75)] hover:bg-[#FAF8F3]/50 hover:border-emerald-800/40 transition-all"
             >
-              <div className="h-[2px] w-12 rounded-full bg-gradient-to-r from-[#141413] to-emerald-700 mb-2.5" />
-              <p className="font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-800 mb-3">
+              <div className="h-[2px] w-10 rounded-full bg-gradient-to-r from-[#141413] to-emerald-700 mb-2" />
+              <p className="font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-900 mb-2">
                 CONNECT
               </p>
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 {CONNECT_LINKS.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -540,21 +697,21 @@ const Hero = () => {
                       target={item.external ? "_blank" : undefined}
                       rel={item.external ? "noopener noreferrer" : undefined}
                       title={item.handle}
-                      className="group flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl bg-white border border-emerald-900/15 hover:border-emerald-700/60 hover:bg-emerald-50/70 hover:translate-x-1 transition-all duration-200"
+                      className="group flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-xl bg-white/45 backdrop-blur-sm border border-white/70 hover:border-emerald-700/60 hover:bg-white/80 hover:translate-x-1 transition-all duration-200"
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="flex items-center gap-2 min-w-0">
                         <Icon className="w-3.5 h-3.5 text-emerald-800 shrink-0 group-hover:scale-110 transition-transform" />
                         <div className="min-w-0">
-                          <p className="font-['JetBrains_Mono'] text-[11px] font-semibold text-[#141413] group-hover:text-emerald-800 transition-colors">
+                          <p className="font-['JetBrains_Mono'] text-[10.5px] font-semibold text-[#141413] group-hover:text-emerald-800 transition-colors leading-tight">
                             {item.label}
                           </p>
-                          <p className="font-['JetBrains_Mono'] text-[9px] text-[#5C5952] truncate">
+                          <p className="font-['JetBrains_Mono'] text-[9px] text-[#4A4843] truncate leading-tight">
                             {item.handle}
                           </p>
                         </div>
                       </div>
 
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#5C5952] group-hover:text-[#FF5A36] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-transform" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#4A4843] group-hover:text-[#FF5A36] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-transform" />
                     </a>
                   );
                 })}
@@ -562,7 +719,7 @@ const Hero = () => {
             </motion.div>
           </aside>
 
-          {/* RIGHT MAIN HERO CARD (TEXT LEFT + CUTOUT PORTRAIT RIGHT) */}
+          {/* RIGHT MAIN HERO CARD */}
           <div
             className="lg:col-span-8 xl:col-span-9 flex min-w-0"
             style={{ perspective: 1200 }}
@@ -582,8 +739,14 @@ const Hero = () => {
                       transformStyle: "preserve-3d",
                     }
               }
-              className="relative w-full min-w-0 flex flex-col justify-between rounded-3xl bg-[#FAF8F3] border border-emerald-900/20 backdrop-blur-xl shadow-[0_18px_46px_rgba(6,24,18,0.09)] overflow-hidden"
+              className="relative w-full min-w-0 flex flex-col justify-between rounded-3xl bg-[#FAF8F3]/34 backdrop-blur-md border border-white/65 shadow-[0_20px_50px_rgba(6,24,18,0.1),inset_0_1px_0_rgba(255,255,255,0.8)] overflow-hidden"
             >
+              {/* Specular Glass Highlight */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-br from-white/40 via-white/5 to-emerald-900/[0.04] pointer-events-none z-0"
+              />
+
               {/* Animated Top Border Beam */}
               {!reduceMotion && (
                 <div
@@ -595,17 +758,17 @@ const Hero = () => {
               )}
 
               {/* Terminal Window Chrome */}
-              <div className="flex items-center justify-between px-5 sm:px-7 py-3 border-b border-[#141413]/10 bg-[#ECE9E1]/80 relative z-20">
+              <div className="flex items-center justify-between px-5 sm:px-7 py-2.5 border-b border-white/50 bg-white/25 backdrop-blur-sm relative z-20">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-600/75" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-600/75" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-700/80" />
-                  <span className="ml-2 font-['JetBrains_Mono'] text-[10px] sm:text-[11px] text-[#5C5952] font-medium tracking-wider hidden sm:inline">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-600/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-600/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-700/85" />
+                  <span className="ml-2 font-['JetBrains_Mono'] text-[10px] sm:text-[11px] text-[#4A4843] font-semibold tracking-wider hidden sm:inline">
                     ~/dev-verse/moazzam.tsx
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8F3] border border-emerald-800/25 font-['JetBrains_Mono'] text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-emerald-900">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/55 backdrop-blur-sm border border-white/75 font-['JetBrains_Mono'] text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-emerald-950">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-700" />
@@ -614,50 +777,46 @@ const Hero = () => {
                 </div>
               </div>
 
-              {/* Soft Emerald Ambient Glow Behind Portrait Area */}
+              {/* Ambient Glow Behind Portrait */}
               <div
                 aria-hidden="true"
                 className="absolute -top-16 -right-16 w-[440px] h-[440px] rounded-full pointer-events-none"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(4, 120, 87, 0.16) 0%, rgba(6, 78, 59, 0.06) 45%, transparent 72%)",
+                    "radial-gradient(circle, rgba(4, 120, 87, 0.16) 0%, rgba(6, 78, 59, 0.05) 45%, transparent 72%)",
                 }}
               />
 
-              {/* ================= HERO BODY: LEFT CONTENT + RIGHT CUTOUT PORTRAIT ================= */}
+              {/* HERO BODY */}
               <div className="relative z-10 flex-1 grid grid-cols-1 md:grid-cols-12 items-stretch">
-                {/* LEFT COLUMN: TYPOGRAPHY + CORAL ORANGE CTA */}
-                <div className="md:col-span-7 xl:col-span-7 flex flex-col justify-center pl-6 sm:pl-10 xl:pl-12 pr-6 md:pr-2 pt-8 sm:pt-10 pb-6 md:pb-10 xl:pb-12 min-w-0">
-                  {/* BADGE */}
+                {/* LEFT COLUMN */}
+                <div className="md:col-span-7 xl:col-span-7 flex flex-col justify-center pl-6 sm:pl-10 xl:pl-12 pr-6 md:pr-2 pt-6 sm:pt-8 pb-5 md:pb-8 xl:pb-10 min-w-0">
                   <motion.div
                     initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.12 }}
-                    className="self-start inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-800/30 text-emerald-950 font-['JetBrains_Mono'] text-[11px] xl:text-xs font-bold tracking-wider uppercase mb-5 shadow-2xs"
+                    className="self-start inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/55 backdrop-blur-sm border border-white/75 text-emerald-950 font-['JetBrains_Mono'] text-[11px] xl:text-xs font-bold tracking-wider uppercase mb-4 shadow-2xs"
                   >
                     <Code2 className="w-3.5 h-3.5 text-[#FF5A36]" />
                     <Typewriter text="AI-Augmented Web Developer" delay={45} />
                   </motion.div>
 
-                  {/* HEADING */}
-                  <h1 className="text-4xl sm:text-5xl xl:text-[64px] 2xl:text-7xl font-black tracking-tight font-['Space_Grotesk'] leading-none mb-3.5 text-transparent bg-clip-text bg-gradient-to-r from-[#141413] via-emerald-900 to-emerald-700 whitespace-nowrap">
+                  <h1 className="text-4xl sm:text-5xl xl:text-[62px] 2xl:text-7xl font-black tracking-tight font-['Space_Grotesk'] leading-none mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#141413] via-emerald-900 to-emerald-700 whitespace-nowrap">
                     <InteractiveTitle
                       text="DEV VERSE"
                       reduceMotion={reduceMotion}
                     />
                   </h1>
 
-                  {/* SUBTITLE */}
                   <motion.p
                     initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.34 }}
-                    className="font-['JetBrains_Mono'] text-xs sm:text-sm xl:text-[15px] uppercase tracking-wider text-emerald-900 font-bold mb-4"
+                    className="font-['JetBrains_Mono'] text-xs sm:text-sm xl:text-[15px] uppercase tracking-wider text-emerald-950 font-bold mb-3.5"
                   >
                     FULL-STACK &amp; AI DEVELOPER · MOAZZAM BUTT
                   </motion.p>
 
-                  {/* DESCRIPTION */}
                   <motion.p
                     initial={
                       reduceMotion
@@ -666,14 +825,15 @@ const Hero = () => {
                     }
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     transition={{ duration: 0.65, delay: 0.45 }}
-                    className="max-w-2xl font-['Space_Grotesk'] text-lg sm:text-xl xl:text-2xl font-semibold text-[#2A2926] leading-relaxed mb-7"
+                    className="max-w-2xl font-['Space_Grotesk'] text-lg sm:text-xl xl:text-2xl font-semibold text-[#1E1D1B] leading-relaxed mb-6"
                   >
                     Crafting modern web apps, intelligent AI tools, and clean
                     interfaces with{" "}
-                    <span className="text-emerald-800">precision.</span>
+                    <span className="text-emerald-800 font-bold">
+                      precision.
+                    </span>
                   </motion.p>
 
-                  {/* CORAL ORANGE ACTION ROW */}
                   <motion.div
                     initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -685,7 +845,7 @@ const Hero = () => {
                       whileTap={reduceMotion ? undefined : { scale: 0.98 }}
                       href="#projects"
                       onClick={(e) => handleScrollTo(e, "projects")}
-                      className="group inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#FF5A36] text-white font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-widest hover:bg-[#E54825] transition-all shadow-[0_10px_24px_rgba(255,90,54,0.32)] hover:shadow-[0_14px_28px_rgba(255,90,54,0.42)]"
+                      className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-[#FF5A36] text-white font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-widest hover:bg-[#E54825] transition-all shadow-[0_10px_24px_rgba(255,90,54,0.32)] hover:shadow-[0_14px_28px_rgba(255,90,54,0.42)]"
                     >
                       <FolderGit2 className="w-3.5 h-3.5 text-white/90" />
                       <span>Explore Projects</span>
@@ -697,7 +857,7 @@ const Hero = () => {
                       whileTap={reduceMotion ? undefined : { scale: 0.98 }}
                       href="#contact"
                       onClick={(e) => handleScrollTo(e, "contact")}
-                      className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#141413]/15 text-[#141413] font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-widest hover:border-[#FF5A36] hover:text-[#D94322] hover:bg-[#FFF5F2] transition-all shadow-2xs"
+                      className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/55 backdrop-blur-sm border border-white/75 text-[#141413] font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-widest hover:border-[#FF5A36] hover:text-[#D94322] hover:bg-white/85 transition-all shadow-2xs"
                     >
                       <Mail className="w-3.5 h-3.5 text-[#FF5A36]" />
                       <span>Let&apos;s Talk</span>
@@ -706,26 +866,23 @@ const Hero = () => {
                   </motion.div>
                 </div>
 
-                {/* RIGHT COLUMN: BACKGROUND-REMOVED PORTRAIT STAGE (FLUSH TO BOTTOM) */}
-                <div className="md:col-span-5 xl:col-span-5 relative flex items-end justify-center pt-4 md:pt-6 px-4 sm:px-6 md:pr-8 md:pl-0 overflow-hidden min-h-[320px] sm:min-h-[370px] md:min-h-[430px]">
-                  {/* Cursor-Reactive Spinning Asterisk Top-Right */}
+                {/* RIGHT COLUMN: PORTRAIT STAGE */}
+                <div className="md:col-span-5 xl:col-span-5 relative flex items-end justify-center pt-4 md:pt-5 px-4 sm:px-6 md:pr-8 md:pl-0 overflow-hidden min-h-[290px] sm:min-h-[340px] md:min-h-[380px]">
                   <motion.span
                     aria-hidden="true"
                     style={
                       reduceMotion ? undefined : { rotate: asteriskRotate }
                     }
-                    className="hidden sm:inline-block absolute top-5 right-6 z-20 font-['JetBrains_Mono'] text-3xl xl:text-4xl font-black text-[#FF5A36]/85 select-none pointer-events-none"
+                    className="hidden sm:inline-block absolute top-4 right-6 z-20 font-['JetBrains_Mono'] text-3xl xl:text-4xl font-black text-[#FF5A36]/85 select-none pointer-events-none"
                   >
                     *
                   </motion.span>
 
-                  {/* Architectural Emerald Studio Arch Backdrop Behind Person */}
                   <div
                     aria-hidden="true"
-                    className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[235px] sm:w-[270px] xl:w-[300px] h-[82%] rounded-t-full border-t border-x border-emerald-900/15 bg-gradient-to-b from-emerald-800/[0.11] via-emerald-900/[0.04] to-transparent pointer-events-none"
+                    className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[225px] sm:w-[255px] xl:w-[285px] h-[82%] rounded-t-full border-t border-x border-white/60 bg-gradient-to-b from-white/30 via-emerald-800/[0.06] to-transparent pointer-events-none"
                   />
 
-                  {/* Subtle Rotating Dashed Halo Ring Behind Shoulders */}
                   <motion.div
                     aria-hidden="true"
                     animate={reduceMotion ? undefined : { rotate: 360 }}
@@ -734,12 +891,11 @@ const Hero = () => {
                       repeat: Infinity,
                       ease: "linear",
                     }}
-                    className="absolute top-[16%] left-1/2 -translate-x-1/2 w-56 h-56 sm:w-64 sm:h-64 xl:w-72 xl:h-72 rounded-full border border-dashed border-emerald-800/25 pointer-events-none"
+                    className="absolute top-[15%] left-1/2 -translate-x-1/2 w-52 h-52 sm:w-60 sm:h-60 xl:w-68 xl:h-68 rounded-full border border-dashed border-emerald-800/30 pointer-events-none"
                   >
                     <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#FF5A36] shadow-[0_0_8px_rgba(255,90,54,0.75)]" />
                   </motion.div>
 
-                  {/* Transparent Cutout Portrait (Anchored Flush to Bottom Border) */}
                   <motion.div
                     initial={
                       reduceMotion ? false : { opacity: 0, y: 28, scale: 0.96 }
@@ -761,19 +917,19 @@ const Hero = () => {
                       fetchPriority="high"
                       whileHover={reduceMotion ? undefined : { scale: 1.025 }}
                       transition={{ duration: 0.35, ease: "easeOut" }}
-                      className="w-auto max-w-full h-[310px] sm:h-[360px] md:h-[400px] xl:h-[455px] object-contain object-bottom origin-bottom drop-shadow-[0_18px_26px_rgba(6,24,18,0.24)] transform-gpu"
+                      className="w-auto max-w-full h-[290px] sm:h-[340px] md:h-[370px] xl:h-[415px] object-contain object-bottom origin-bottom drop-shadow-[0_18px_26px_rgba(6,24,18,0.24)] transform-gpu"
                     />
                   </motion.div>
                 </div>
               </div>
 
-              {/* Subtle Bottom Status Strip inside Hero Card */}
-              <div className="relative z-20 px-5 sm:px-7 py-2.5 border-t border-[#141413]/10 bg-[#F4F2EC]/95 flex flex-wrap items-center justify-between gap-2 text-[10px] font-['JetBrains_Mono'] text-[#5C5952]">
-                <span className="flex items-center gap-1.5">
+              {/* Bottom Status Strip inside Hero Card */}
+              <div className="relative z-20 px-5 sm:px-7 py-2 border-t border-white/50 bg-white/25 backdrop-blur-sm flex flex-wrap items-center justify-between gap-2 text-[10px] font-['JetBrains_Mono'] text-[#4A4843]">
+                <span className="flex items-center gap-1.5 font-medium">
                   <Terminal className="w-3 h-3 text-emerald-800" />
                   <span>branch: main · hover heading to decrypt</span>
                 </span>
-                <span className="text-emerald-900 font-semibold">
+                <span className="text-emerald-950 font-semibold">
                   PORTFOLIO // 2026
                 </span>
               </div>
@@ -782,19 +938,17 @@ const Hero = () => {
         </div>
       </motion.div>
 
-      {/* ================= ARCHITECTURAL STUDIO TELEMETRY FOOTER (NO MARQUEE) ================= */}
-      <div className="-mx-4 sm:-mx-8 lg:-mx-10 relative mt-6 z-20 border-t border-[#141413]/14 bg-[#DFDCD3]/90 backdrop-blur-md">
-        <div className="max-w-[1440px] 2xl:max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-10 h-12 md:h-13 flex items-center justify-between gap-4 font-['JetBrains_Mono'] text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-[#4A4843]">
-          {/* Left Coordinates */}
+      {/* ARCHITECTURAL STUDIO TELEMETRY FOOTER */}
+      <div className="-mx-4 sm:-mx-8 lg:-mx-10 relative mt-3 z-20 border-t border-white/55 bg-[#FAF8F3]/35 backdrop-blur-md">
+        <div className="max-w-[1440px] 2xl:max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-10 h-10 md:h-11 flex items-center justify-between gap-4 font-['JetBrains_Mono'] text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-[#4A4843]">
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-[#FF5A36]" />
             <span className="font-semibold text-[#141413]">
               31.5204° N, 74.3587° E
             </span>
-            <span className="hidden sm:inline text-[#6E6B63]">· LAHORE</span>
+            <span className="hidden sm:inline text-[#5C5952]">· LAHORE</span>
           </div>
 
-          {/* Center Scroll Cue */}
           <button
             type="button"
             onClick={(e) => handleScrollTo(e, "about")}
@@ -804,10 +958,9 @@ const Hero = () => {
             <ArrowDown className="w-3.5 h-3.5 text-[#FF5A36] group-hover:translate-y-0.5 transition-transform" />
           </button>
 
-          {/* Right System Tag */}
-          <div className="hidden md:flex items-center gap-2 text-[#5C5952]">
+          <div className="hidden md:flex items-center gap-2 text-[#4A4843]">
             <span>SYS //</span>
-            <span className="text-emerald-900 font-semibold">
+            <span className="text-emerald-950 font-semibold">
               REACT · AI · 3D
             </span>
           </div>

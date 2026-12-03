@@ -148,29 +148,29 @@ const About = () => {
     <section
       id="about"
       style={{ backgroundColor: "#E7E4DD", color: "#141413" }}
-      className="relative bg-[#E7E4DD] text-[#141413] overflow-x-clip pt-8 md:pt-12 pb-8 md:pb-10"
+      className="relative bg-[#E7E4DD] text-[#141413] overflow-x-clip pt-8 md:pt-12 pb-10 md:pb-12"
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;900&display=swap');
       `}</style>
 
-      {/* ================= WARM GREY + BLACK-EMERALD BACKGROUND SYSTEM ================= */}
+      {/* ================= WARM STONE + CHARCOAL-EMERALD AMBIENT SYSTEM ================= */}
 
-      {/* 1. Soft Warm Grey & Emerald Wash */}
+      {/* 1. Soft Charcoal & Emerald Ambient Wash */}
       <div
         aria-hidden="true"
         className="absolute top-12 -left-16 w-[880px] h-[520px] z-0 pointer-events-none rotate-[-6deg]"
         style={{
           background:
-            "radial-gradient(ellipse 58% 48% at 32% 38%, rgba(20, 20, 19, 0.12), rgba(4, 120, 87, 0.1) 52%, transparent 78%)",
-          filter: "blur(34px)",
+            "radial-gradient(ellipse 58% 48% at 32% 38%, rgba(20, 20, 19, 0.12), rgba(4, 120, 87, 0.11) 52%, transparent 78%)",
+          filter: "blur(36px)",
         }}
       />
 
-      {/* 2. Secondary Lower-Right Warm Grey Glow */}
+      {/* 2. Secondary Lower-Right Emerald Glow */}
       <div
         aria-hidden="true"
-        className="absolute bottom-24 right-0 w-[560px] h-[420px] rounded-full bg-[#D3CEC2]/65 blur-[150px] z-0 pointer-events-none"
+        className="absolute bottom-24 right-0 w-[560px] h-[420px] rounded-full bg-emerald-700/[0.08] blur-[150px] z-0 pointer-events-none"
       />
 
       {/* 3. Radial-Masked Dot Matrix */}
@@ -189,8 +189,8 @@ const About = () => {
       />
 
       {/* ================= FOREGROUND CONTENT ================= */}
-      <div className="max-w-6xl mx-auto px-6 relative z-20">
-        {/* ================= ARCHITECTURAL DOSSIER INDEX BAR (REPLACES MARQUEE) ================= */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-20">
+        {/* ================= ARCHITECTURAL DOSSIER INDEX BAR ================= */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -199,21 +199,21 @@ const About = () => {
           className="mb-10 md:mb-12"
         >
           {/* Dual-tone Emerald + Coral Top Hairline */}
-          <div className="relative h-[1px] w-full bg-[#141413]/14 mb-4">
+          <div className="relative h-[1px] w-full bg-white/75 mb-4">
             <span className="absolute left-0 top-0 h-[2px] w-20 bg-emerald-800" />
             <span className="absolute left-20 top-0 h-[2px] w-6 bg-[#FF5A36]" />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2.5 font-['JetBrains_Mono'] text-[10px] md:text-[11px] uppercase tracking-[0.24em] text-[#4A4843]">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#FAF8F3]/60 backdrop-blur-md border border-white/80 font-['JetBrains_Mono'] text-[10px] md:text-[11px] uppercase tracking-[0.24em] text-[#4A4843] shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-[#FF5A36]" />
               <span className="font-bold text-[#141413]">SECTION // 01</span>
-              <span className="text-[#6E6B63] hidden sm:inline">
+              <span className="text-[#5C5952] hidden sm:inline">
                 · ENGINEER PROFILE
               </span>
             </div>
 
-            {/* Quick Section Jump Pills */}
+            {/* Frosted Glass Quick Section Jump Pills */}
             <nav
               aria-label="About section navigation"
               className="flex flex-wrap items-center gap-1.5"
@@ -223,7 +223,7 @@ const About = () => {
                   key={jump.targetId}
                   href={`#${jump.targetId}`}
                   onClick={(e) => handleSmoothJump(e, jump.targetId)}
-                  className="px-2.5 py-1 rounded-lg bg-[#DDD8CE]/90 border border-[#141413]/12 hover:border-[#FF5A36]/60 hover:bg-[#FAF8F3] hover:text-[#D94322] font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-wider text-[#3A3834] transition-all"
+                  className="px-3 py-1.5 rounded-full bg-[#FAF8F3]/55 hover:bg-white/90 backdrop-blur-md border border-white/80 hover:border-[#FF5A36]/55 hover:text-[#D94322] font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-wider text-[#262522] transition-all shadow-2xs"
                 >
                   {jump.label}
                 </a>
@@ -240,7 +240,7 @@ const About = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <p className="font-['JetBrains_Mono'] text-[11px] tracking-[0.32em] uppercase text-emerald-800 font-semibold mb-5">
+            <p className="font-['JetBrains_Mono'] text-[11px] tracking-[0.32em] uppercase text-emerald-900 font-bold mb-5">
               Portfolio // 2026
             </p>
 
@@ -261,17 +261,17 @@ const About = () => {
             className="lg:pt-6 max-w-xs"
           >
             <div className="flex items-center gap-1.5 mb-5">
-              <div className="w-8 h-[2px] bg-emerald-700" />
+              <div className="w-8 h-[2px] bg-emerald-800" />
               <div className="w-2.5 h-[2px] bg-[#FF5A36]" />
             </div>
 
-            <p className="text-sm text-[#4A4843] leading-[1.85]">
+            <p className="text-sm text-[#3F3D39] font-medium leading-[1.85]">
               A full-stack and AI-focused developer building clean interfaces,
               scalable backends, and practical digital tools with modern
               engineering workflows.
             </p>
 
-            <p className="mt-5 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.2em] text-emerald-800 font-semibold">
+            <p className="mt-5 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.2em] text-emerald-950 font-bold">
               Builder &amp; Problem Solver
             </p>
           </motion.div>
@@ -286,10 +286,10 @@ const About = () => {
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="flex items-center gap-3 pt-1"
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#FAF8F3]/60 backdrop-blur-md border border-white/80 w-fit shadow-2xs"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-700" />
-            <span className="font-['JetBrains_Mono'] text-[10px] tracking-[0.25em] uppercase text-[#5C5952] font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#FF5A36]" />
+            <span className="font-['JetBrains_Mono'] text-[10px] tracking-[0.25em] uppercase text-emerald-950 font-bold">
               About Me // 001
             </span>
           </motion.div>
@@ -300,7 +300,7 @@ const About = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <p className="font-['JetBrains_Mono'] text-xs text-emerald-800 italic mb-6">
+            <p className="font-['JetBrains_Mono'] text-xs text-emerald-900 font-semibold italic mb-6">
               &ldquo;Turning ambitious ideas into sharp, working software.&rdquo;
             </p>
 
@@ -310,7 +310,7 @@ const About = () => {
                 clean, responsive digital products
               </span>{" "}
               that combine strong UI polish with dependable engineering.
-              <span className="text-[#636058] font-normal">
+              <span className="text-[#5C5952] font-normal">
                 {" "}
                 Whether shaping a React frontend, wiring up backend APIs and
                 databases, or integrating AI workflows, I enjoy shipping things
@@ -319,8 +319,8 @@ const About = () => {
             </h2>
 
             <div className="flex items-center gap-4 mt-8">
-              <span className="w-10 h-[1px] bg-emerald-800/70" />
-              <span className="font-['JetBrains_Mono'] text-[10px] tracking-[0.2em] text-[#5C5952] uppercase">
+              <span className="w-10 h-[1.5px] bg-gradient-to-r from-emerald-800 to-[#FF5A36]" />
+              <span className="font-['JetBrains_Mono'] text-[10px] tracking-[0.2em] text-[#4A4843] font-semibold uppercase">
                 Architect. Build. Ship.
               </span>
             </div>
@@ -328,7 +328,7 @@ const About = () => {
         </div>
 
         {/* ================= DIVIDER ================= */}
-        <div className="my-12 md:my-14 h-[1px] bg-[#141413]/12" />
+        <div className="my-12 md:my-14 h-[1px] bg-white/75" />
 
         {/* ================= SKILLS INTRO ================= */}
         <div
@@ -340,38 +340,54 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <p className="font-['JetBrains_Mono'] text-[10px] tracking-[0.3em] uppercase text-emerald-800 font-semibold mb-4">
+            <p className="font-['JetBrains_Mono'] text-[10px] tracking-[0.3em] uppercase text-emerald-900 font-bold mb-4">
               What I Bring // 002
             </p>
 
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[0.98] font-['Space_Grotesk'] text-[#141413]">
               Things I{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 to-teal-700 italic font-serif">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#141413] via-emerald-900 to-emerald-700 italic font-serif pr-1">
                 work with.
               </span>
             </h2>
           </motion.div>
 
-          <p className="max-w-md text-sm leading-[1.85] text-[#4A4843] md:ml-auto">
+          <p className="max-w-md text-sm font-medium leading-[1.85] text-[#3F3D39] md:ml-auto">
             A practical mix of frontend craft, backend systems, and applied AI.
             Auto-cycles smoothly — hover or pause anytime to inspect a track.
           </p>
         </div>
 
-        {/* ================= SKILLS EXPLORER ================= */}
+        {/* ================= FROSTED GLASS SKILLS EXPLORER ================= */}
         <div
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          className="grid grid-cols-1 lg:grid-cols-[0.88fr_1.5fr] border border-[#141413]/14 rounded-[2rem] overflow-hidden bg-[#DDD8CE]/95 backdrop-blur-xl shadow-[0_14px_38px_rgba(20,20,19,0.06)]"
+          className="relative grid grid-cols-1 lg:grid-cols-[0.88fr_1.5fr] border border-white/70 rounded-[2.25rem] overflow-hidden bg-[#FAF8F3]/45 backdrop-blur-md shadow-[0_18px_46px_rgba(6,24,18,0.08),inset_0_1px_0_rgba(255,255,255,0.85)]"
         >
-          {/* Left Navigation */}
-          <div className="border-b lg:border-b-0 lg:border-r border-[#141413]/12 flex flex-col justify-between bg-[#D2CDC2]/85">
+          {/* Top Charcoal, Emerald & Coral Accent Strip */}
+          <div
+            aria-hidden="true"
+            className="absolute top-0 inset-x-0 h-[2px] pointer-events-none z-30"
+            style={{
+              background:
+                "linear-gradient(90deg, #141413 0%, #064E3B 42%, #047857 72%, #FF5A36 100%)",
+            }}
+          />
+
+          {/* Specular Glass Highlight */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-emerald-900/[0.04] pointer-events-none z-0"
+          />
+
+          {/* Left Navigation (Translucent Frosted Glass Rail) */}
+          <div className="relative z-10 border-b lg:border-b-0 lg:border-r border-white/60 flex flex-col justify-between bg-white/25 backdrop-blur-sm">
             <div className="p-6 md:p-7">
               <div className="flex justify-between items-center mb-6">
-                <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.25em] text-[#5C5952] font-semibold">
+                <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.25em] text-emerald-950 font-bold">
                   Core Tracks
                 </span>
-                <Code2 size={16} className="text-emerald-800" />
+                <Code2 size={16} className="text-[#FF5A36]" />
               </div>
 
               <div className="space-y-2.5">
@@ -384,10 +400,10 @@ const About = () => {
                       key={skill.fileName}
                       type="button"
                       onClick={() => handleSelectSkill(index)}
-                      className={`w-full text-left p-4 md:p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
+                      className={`w-full text-left p-4 md:p-5 rounded-2xl border backdrop-blur-sm transition-all duration-300 cursor-pointer ${
                         isActive
-                          ? "bg-[#E6E2D8] border-emerald-800/45 shadow-xs"
-                          : "border-transparent hover:bg-[#E6E2D8]/65 hover:border-[#141413]/12"
+                          ? "bg-white/80 border-emerald-800/35 shadow-[0_8px_22px_rgba(6,24,18,0.06)]"
+                          : "bg-white/25 border-transparent hover:bg-white/55 hover:border-white/80"
                       }`}
                     >
                       <div className="flex justify-between items-center gap-3">
@@ -395,8 +411,8 @@ const About = () => {
                           <span
                             className={`text-xs font-['JetBrains_Mono'] ${
                               isActive
-                                ? "text-emerald-800 font-semibold"
-                                : "text-[#7A776F]"
+                                ? "text-[#FF5A36] font-bold"
+                                : "text-[#6E6B63]"
                             }`}
                           >
                             {skill.number}
@@ -405,13 +421,13 @@ const About = () => {
                           <div>
                             <h3
                               className={`text-sm md:text-base font-bold font-['Space_Grotesk'] transition ${
-                                isActive ? "text-[#141413]" : "text-[#4A4843]"
+                                isActive ? "text-[#141413]" : "text-[#3F3D39]"
                               }`}
                             >
                               {skill.title}
                             </h3>
 
-                            <p className="font-['JetBrains_Mono'] text-[10px] text-[#6E6B63] mt-1 tracking-widest">
+                            <p className="font-['JetBrains_Mono'] text-[10px] text-[#5C5952] mt-1 tracking-widest">
                               {skill.category}
                             </p>
                           </div>
@@ -420,7 +436,7 @@ const About = () => {
                         <Icon
                           size={18}
                           className={
-                            isActive ? "text-emerald-800" : "text-[#7A776F]"
+                            isActive ? "text-emerald-800" : "text-[#6E6B63]"
                           }
                         />
                       </div>
@@ -429,7 +445,7 @@ const About = () => {
                       {isActive && (
                         <div className="h-[2.5px] w-full bg-[#141413]/10 mt-4 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-emerald-800 rounded-full transition-[width] duration-75 ease-linear"
+                            className="h-full bg-gradient-to-r from-emerald-800 via-[#FF5A36] to-emerald-700 rounded-full transition-[width] duration-75 ease-linear"
                             style={{ width: `${Math.min(progress, 100)}%` }}
                           />
                         </div>
@@ -440,10 +456,10 @@ const About = () => {
               </div>
             </div>
 
-            <div className="px-7 py-4 border-t border-[#141413]/12 flex justify-between items-center font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#6E6B63]">
-              <span className="inline-flex items-center gap-2">
+            <div className="px-7 py-4 border-t border-white/60 bg-white/20 flex justify-between items-center font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#4A4843]">
+              <span className="inline-flex items-center gap-2 font-semibold">
                 <span
-                  className={`w-1.5 h-1.5 rounded-full ${
+                  className={`w-2 h-2 rounded-full ${
                     isAutoPlaying
                       ? "bg-emerald-700 animate-pulse"
                       : "bg-[#FF5A36]"
@@ -451,15 +467,15 @@ const About = () => {
                 />
                 {isPaused ? "Paused" : isHovered ? "Hover Paused" : "Auto-Play"}
               </span>
-              <span className="text-emerald-800 font-semibold">
+              <span className="text-emerald-950 font-bold">
                 0{active + 1} / 03
               </span>
             </div>
           </div>
 
           {/* Right Content Panel */}
-          <div className="relative p-7 md:p-11 lg:p-12 min-h-[390px] flex flex-col justify-between overflow-hidden bg-[#DDD8CE]">
-            <div className="absolute -top-28 -right-28 w-72 h-72 rounded-full bg-emerald-700/[0.06] blur-[100px] pointer-events-none" />
+          <div className="relative p-7 md:p-11 lg:p-12 min-h-[390px] flex flex-col justify-between overflow-hidden bg-white/10">
+            <div className="absolute -top-28 -right-28 w-72 h-72 rounded-full bg-emerald-700/[0.09] blur-[100px] pointer-events-none" />
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -471,41 +487,47 @@ const About = () => {
                 className="relative z-10"
               >
                 <div className="flex justify-between items-center mb-10">
-                  <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.2em] text-emerald-800 font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-white/65 backdrop-blur-sm border border-white/80 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.2em] text-emerald-950 font-bold shadow-2xs">
                     {current.fileName}
                   </span>
 
-                  <span className="font-['JetBrains_Mono'] text-[10px] text-[#6E6B63]">
+                  <span className="font-['JetBrains_Mono'] text-[10px] font-semibold text-[#5C5952]">
                     {current.tag}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-xl border border-emerald-800/30 bg-emerald-800/12 flex items-center justify-center">
-                    <ActiveIcon size={22} className="text-emerald-800" />
+                  <div
+                    style={{
+                      background:
+                        "linear-gradient(130deg, #141413 15%, #064E3B 62%, #047857 100%)",
+                    }}
+                    className="w-12 h-12 rounded-2xl border border-emerald-500/35 flex items-center justify-center shadow-[0_8px_20px_rgba(6,78,59,0.22)]"
+                  >
+                    <ActiveIcon size={22} className="text-[#FAF8F3]" />
                   </div>
 
                   <div>
-                    <p className="font-['JetBrains_Mono'] text-[10px] tracking-widest text-[#6E6B63] uppercase mb-0.5">
+                    <p className="font-['JetBrains_Mono'] text-[10px] tracking-widest text-[#5C5952] font-semibold uppercase mb-0.5">
                       Capability Profile
                     </p>
 
-                    <h3 className="text-2xl md:text-3xl font-bold tracking-tight font-['Space_Grotesk'] text-[#141413]">
+                    <h3 className="text-2xl md:text-3xl font-black tracking-tight font-['Space_Grotesk'] text-[#141413]">
                       {current.title}
                     </h3>
                   </div>
                 </div>
 
-                <p className="text-base md:text-lg text-[#262522] leading-relaxed max-w-xl">
+                <p className="text-base md:text-lg text-[#1E1D1B] font-medium leading-relaxed max-w-xl">
                   {current.description}
                 </p>
 
-                <p className="text-sm text-[#4A4843] leading-[1.85] mt-4 max-w-xl">
+                <p className="text-sm text-[#3F3D39] leading-[1.85] mt-4 max-w-xl">
                   {current.details}
                 </p>
 
                 <div className="mt-8">
-                  <p className="font-['JetBrains_Mono'] text-[10px] tracking-[0.25em] uppercase text-[#6E6B63] mb-4">
+                  <p className="font-['JetBrains_Mono'] text-[10px] tracking-[0.25em] uppercase text-[#5C5952] font-semibold mb-4">
                     Technologies &amp; Tools
                   </p>
 
@@ -513,7 +535,7 @@ const About = () => {
                     {current.stack.map((item) => (
                       <span
                         key={item}
-                        className="px-3.5 py-1.5 rounded-full border border-[#141413]/14 bg-[#D2CDC2] font-['JetBrains_Mono'] text-xs text-[#262522] hover:border-emerald-800/50 hover:text-emerald-800 transition duration-200"
+                        className="px-3.5 py-1.5 rounded-full border border-white/85 bg-white/65 hover:bg-white/90 backdrop-blur-sm font-['JetBrains_Mono'] text-xs font-semibold text-[#141413] hover:border-[#FF5A36]/55 hover:text-emerald-950 transition duration-200 shadow-2xs"
                       >
                         {item}
                       </span>
@@ -523,20 +545,24 @@ const About = () => {
               </motion.div>
             </AnimatePresence>
 
-            <div className="relative z-10 mt-10 pt-5 border-t border-[#141413]/12 flex justify-between items-center gap-4">
-              <span className="font-['JetBrains_Mono'] text-[10px] tracking-[0.2em] text-[#6E6B63] uppercase">
+            <div className="relative z-10 mt-10 pt-5 border-t border-white/60 flex flex-wrap justify-between items-center gap-4">
+              <span className="font-['JetBrains_Mono'] text-[10px] tracking-[0.2em] text-[#5C5952] font-semibold uppercase">
                 Continuously Iterating
               </span>
 
               <div className="flex items-center gap-4">
-                {/* Play / Pause Button */}
+                {/* Frosted Play / Pause Button */}
                 <button
                   type="button"
                   onClick={() => setIsPaused((prev) => !prev)}
                   aria-label={isPaused ? "Resume auto-play" : "Pause auto-play"}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#141413]/16 bg-[#D2CDC2] hover:border-emerald-800/50 hover:text-emerald-800 font-['JetBrains_Mono'] text-[10px] uppercase tracking-wider text-[#262522] transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/85 bg-white/65 hover:bg-white/90 backdrop-blur-sm hover:border-[#FF5A36]/55 hover:text-emerald-950 font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-wider text-[#141413] transition cursor-pointer shadow-2xs"
                 >
-                  {isPaused ? <Play size={11} /> : <Pause size={11} />}
+                  {isPaused ? (
+                    <Play size={11} className="text-emerald-800" />
+                  ) : (
+                    <Pause size={11} className="text-[#FF5A36]" />
+                  )}
                   <span>{isPaused ? "Play" : "Pause"}</span>
                 </button>
 
@@ -548,10 +574,10 @@ const About = () => {
                       type="button"
                       onClick={() => handleSelectSkill(index)}
                       aria-label={`Select skill ${index + 1}`}
-                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                         active === index
-                          ? "w-8 bg-emerald-800"
-                          : "w-2 bg-[#B5AFA2] hover:bg-[#938D80]"
+                          ? "w-8 bg-[#FF5A36]"
+                          : "w-2 bg-[#141413]/20 hover:bg-emerald-800/55"
                       }`}
                     />
                   ))}
@@ -561,18 +587,18 @@ const About = () => {
           </div>
         </div>
 
-        {/* ================= CERTIFICATIONS ================= */}
+        {/* ================= FROSTED GLASS CERTIFICATIONS ================= */}
         <div id="certifications" className="scroll-mt-24 mt-12 md:mt-14">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <p className="font-['JetBrains_Mono'] text-[10px] tracking-[0.3em] uppercase text-emerald-800 font-semibold mb-3">
+              <p className="font-['JetBrains_Mono'] text-[10px] tracking-[0.3em] uppercase text-emerald-900 font-bold mb-3">
                 Credentials // 2026
               </p>
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight font-['Space_Grotesk'] text-[#141413]">
                 Certifications
               </h3>
             </div>
-            <p className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.2em] text-[#6E6B63]">
+            <p className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.2em] text-[#5C5952] font-semibold">
               Verified Coursework &amp; Training
             </p>
           </div>
@@ -583,34 +609,40 @@ const About = () => {
               return (
                 <div
                   key={cert.title}
-                  className="group rounded-2xl border border-[#141413]/14 bg-[#DDD8CE]/95 hover:border-emerald-800/45 p-5 md:p-6 backdrop-blur-xl transition-all duration-300 flex flex-col justify-between shadow-[0_8px_24px_rgba(20,20,19,0.04)]"
+                  className="group relative rounded-[2rem] border border-white/75 bg-[#FAF8F3]/48 hover:bg-[#FAF8F3]/72 hover:border-emerald-800/40 p-6 md:p-7 backdrop-blur-md transition-all duration-300 flex flex-col justify-between shadow-[0_12px_32px_rgba(6,24,18,0.06),inset_0_1px_0_rgba(255,255,255,0.85)] overflow-hidden"
                 >
-                  <div>
+                  {/* Specular Glass Highlight */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-emerald-900/[0.04] pointer-events-none z-0"
+                  />
+
+                  <div className="relative z-10">
                     <div className="flex items-center justify-between gap-3 mb-4">
-                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800/12 border border-emerald-800/30 font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.2em] text-emerald-900 font-semibold">
-                        <CertIcon size={12} className="text-emerald-800" />
+                      <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/70 backdrop-blur-sm border border-white/85 font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.2em] text-emerald-950 font-bold shadow-2xs">
+                        <CertIcon size={12} className="text-[#FF5A36]" />
                         <span>{cert.code}</span>
                       </span>
-                      <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#6E6B63]">
+                      <span className="font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-widest text-[#5C5952]">
                         {cert.date}
                       </span>
                     </div>
 
-                    <h4 className="text-lg md:text-xl font-bold font-['Space_Grotesk'] text-[#141413] group-hover:text-emerald-800 transition-colors leading-snug">
+                    <h4 className="text-lg md:text-xl font-bold font-['Space_Grotesk'] text-[#141413] group-hover:text-emerald-900 transition-colors leading-snug">
                       {cert.title}
                     </h4>
 
-                    <p className="mt-2 text-xs sm:text-sm text-[#4A4843]">
+                    <p className="mt-2 text-xs sm:text-sm text-[#3F3D39] font-medium">
                       Issued by{" "}
-                      <span className="text-[#141413] font-medium">
+                      <span className="text-[#141413] font-bold">
                         {cert.issuer}
                       </span>
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-3.5 border-t border-[#141413]/12 flex items-center justify-between font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#6E6B63]">
+                  <div className="relative z-10 mt-5 pt-3.5 border-t border-white/65 flex items-center justify-between font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#5C5952] font-semibold">
                     <span>Focus Area</span>
-                    <span className="text-emerald-800 font-semibold">
+                    <span className="text-emerald-900 font-bold">
                       {cert.focus}
                     </span>
                   </div>
@@ -625,25 +657,27 @@ const About = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-9 md:mt-10 mb-1 flex flex-col md:flex-row justify-between gap-6 items-start md:items-end"
+          className="mt-10 md:mt-12 mb-1 flex flex-col md:flex-row justify-between gap-6 items-start md:items-end"
         >
           <div>
             <Sparkles size={20} className="text-[#FF5A36] mb-3" />
 
             <h3 className="text-3xl md:text-5xl font-black tracking-tight leading-tight max-w-2xl font-['Space_Grotesk'] text-[#141413]">
               Good ideas deserve{" "}
-              <span className="text-[#6E6B63] font-bold">great execution.</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#141413] via-emerald-900 to-emerald-700">
+                great execution.
+              </span>
             </h3>
           </div>
 
           <a
             href="#contact"
             onClick={handleContactClick}
-            className="group inline-flex items-center gap-4 text-sm font-['JetBrains_Mono'] font-semibold text-[#262522] hover:text-[#D94322] transition"
+            className="group inline-flex items-center gap-4 pl-5 pr-2 py-2 rounded-full bg-[#FAF8F3]/60 hover:bg-white/90 backdrop-blur-md border border-white/80 hover:border-[#FF5A36]/55 text-sm font-['JetBrains_Mono'] font-bold text-[#141413] hover:text-[#D94322] transition-all shadow-2xs"
           >
             <span>Let&apos;s build together</span>
 
-            <span className="w-11 h-11 rounded-full border border-[#141413]/22 bg-[#DDD8CE] flex items-center justify-center group-hover:bg-[#FF5A36] group-hover:border-[#FF5A36] group-hover:text-white transition-all duration-300 shadow-2xs">
+            <span className="w-10 h-10 rounded-full border border-white/90 bg-white/75 flex items-center justify-center group-hover:bg-[#FF5A36] group-hover:border-[#FF5A36] group-hover:text-white transition-all duration-300 shadow-2xs">
               <ArrowUpRight size={18} />
             </span>
           </a>

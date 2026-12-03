@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 
@@ -12,6 +12,29 @@ const NAV_ITEMS = [
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState("#home");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY < 160) {
+        setActiveHref("#home");
+        return;
+      }
+
+      const offset = 140;
+      for (let i = NAV_ITEMS.length - 1; i >= 1; i--) {
+        const id = NAV_ITEMS[i].href.replace(/^#/, "");
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= offset) {
+          setActiveHref(NAV_ITEMS[i].href);
+          return;
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handleDownload = () => {
     console.log("Downloading Moazzam's Resume...");
@@ -19,6 +42,7 @@ const Navbar = () => {
 
   const handleNavClick = (e, href) => {
     setMobileOpen(false);
+    setActiveHref(href);
 
     if (href === "#home") {
       e.preventDefault();
@@ -49,20 +73,20 @@ const Navbar = () => {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      style={{ backgroundColor: "rgba(231, 228, 221, 0.88)", color: "#141413" }}
-      className="fixed top-0 w-full z-50 px-6 py-4 backdrop-blur-xl bg-[#E7E4DD]/88 border-b border-emerald-900/20 text-[#141413] shadow-[0_6px_24px_rgba(6,24,18,0.06)]"
+      style={{ color: "#141413" }}
+      className="fixed top-0 w-full z-50 px-6 py-3.5 backdrop-blur-md bg-[#FAF8F3]/42 border-b border-white/65 text-[#141413] shadow-[0_8px_30px_rgba(6,24,18,0.06),inset_0_1px_0_rgba(255,255,255,0.75)]"
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;900&display=swap');
       `}</style>
 
-      {/* Top Charcoal & Emerald Accent Strip */}
+      {/* Top Charcoal, Emerald & Coral Accent Strip */}
       <div
         aria-hidden="true"
         className="absolute top-0 inset-x-0 h-[2px] pointer-events-none"
         style={{
           background:
-            "linear-gradient(95deg, #07120E 0%, #064E3B 45%, #047857 78%, #07120E 100%)",
+            "linear-gradient(90deg, #141413 0%, #064E3B 42%, #047857 72%, #FF5A36 100%)",
         }}
       />
 
@@ -76,22 +100,40 @@ const Navbar = () => {
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#141413] via-emerald-900 to-emerald-700">
             DV
           </span>
-          <span className="text-emerald-700">.</span>
+          <span className="text-[#FF5A36]">.</span>
         </a>
 
-        {/* Desktop Links */}
-        <div className="hidden md:flex gap-9 text-[11px] font-['JetBrains_Mono'] font-semibold uppercase tracking-widest text-[#141413]/75">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={(e) => handleNavClick(e, item.href)}
-              className="hover:text-emerald-800 transition-colors relative group py-1"
-            >
-              {item.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-[2.5px] bg-gradient-to-r from-[#141413] to-emerald-700 rounded-full transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
+        {/* Desktop Glass Pill Links */}
+        <div className="hidden md:flex items-center gap-2 px-2 py-1 rounded-full bg-white/40 backdrop-blur-sm border border-white/70 text-[11px] font-['JetBrains_Mono'] font-semibold uppercase tracking-widest text-[#141413]/80 shadow-2xs">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeHref === item.href;
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
+                className={`relative px-3.5 py-1.5 rounded-full transition-colors ${
+                  isActive
+                    ? "text-emerald-950 font-bold"
+                    : "hover:text-emerald-900"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="navbarActivePill"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-white/80 border border-white shadow-2xs"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A36]" />
+                  )}
+                  {item.label}
+                </span>
+              </a>
+            );
+          })}
         </div>
 
         {/* Action Buttons */}
@@ -104,11 +146,11 @@ const Navbar = () => {
             onClick={handleDownload}
             style={{
               background:
-                "linear-gradient(115deg, #07120E 0%, #064E3B 55%, #047857 100%)",
+                "linear-gradient(130deg, #141413 15%, #064E3B 62%, #047857 100%)",
             }}
-            className="hidden md:flex items-center gap-2 px-4 py-2.5 text-[#E7E4DD] border border-emerald-500/30 font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-wider rounded-xl hover:brightness-110 hover:scale-[1.03] transition-all duration-300 shadow-[0_6px_20px_rgba(6,78,59,0.28)] cursor-pointer"
+            className="hidden md:flex items-center gap-2 px-4 py-2.5 text-[#FAF8F3] border border-emerald-500/35 font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-wider rounded-xl hover:brightness-110 hover:scale-[1.03] transition-all duration-300 shadow-[0_8px_22px_rgba(6,78,59,0.26)] cursor-pointer"
           >
-            <Download size={13} className="text-emerald-300" />
+            <Download size={13} className="text-[#FF5A36]" />
             <span>Resume</span>
           </a>
 
@@ -118,14 +160,14 @@ const Navbar = () => {
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-xl border border-emerald-900/20 bg-[#DDD8CE] text-[#141413] hover:border-emerald-700/50 hover:text-emerald-800 transition-colors"
+            className="md:hidden p-2 rounded-xl border border-white/75 bg-white/55 backdrop-blur-sm text-[#141413] hover:border-emerald-800/40 hover:text-emerald-900 transition-colors shadow-2xs"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Mobile Glass Dropdown */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -133,19 +175,29 @@ const Navbar = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden border-t border-emerald-900/15 mt-3 pt-4 pb-2"
+            className="md:hidden overflow-hidden border-t border-white/60 mt-3 pt-3.5 pb-2"
           >
             <div className="flex flex-col gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-widest text-[#141413]/85">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className="py-2 px-3 rounded-xl bg-[#DDD8CE]/75 border border-transparent hover:border-emerald-800/35 hover:bg-[#D2CDC2] hover:text-emerald-900 transition-colors"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeHref === item.href;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={`py-2.5 px-3.5 rounded-xl backdrop-blur-sm border transition-colors flex items-center justify-between ${
+                      isActive
+                        ? "bg-white/80 border-emerald-800/35 text-emerald-950 font-bold"
+                        : "bg-white/45 border-white/70 hover:border-emerald-800/35 hover:bg-white/75 hover:text-emerald-900"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A36]" />
+                    )}
+                  </a>
+                );
+              })}
 
               <a
                 href="/Profile.pdf"
@@ -155,11 +207,11 @@ const Navbar = () => {
                 onClick={handleDownload}
                 style={{
                   background:
-                    "linear-gradient(115deg, #07120E 0%, #064E3B 55%, #047857 100%)",
+                    "linear-gradient(130deg, #141413 15%, #064E3B 62%, #047857 100%)",
                 }}
-                className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 text-[#E7E4DD] border border-emerald-500/30 text-[11px] font-bold uppercase tracking-wider rounded-xl hover:brightness-110 transition-colors shadow-[0_6px_18px_rgba(6,78,59,0.24)]"
+                className="mt-1.5 inline-flex items-center justify-center gap-2 px-4 py-3 text-[#FAF8F3] border border-emerald-500/35 text-[11px] font-bold uppercase tracking-wider rounded-xl hover:brightness-110 transition-all shadow-[0_8px_20px_rgba(6,78,59,0.24)]"
               >
-                <Download size={14} className="text-emerald-300" />
+                <Download size={14} className="text-[#FF5A36]" />
                 <span>Download Resume</span>
               </a>
             </div>
